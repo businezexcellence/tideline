@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { event } from '@/lib/event';
+import Logo from '@/components/ui/Logo';
 import ConsentFields, { consentError, emptyConsent } from '@/components/privacy/ConsentFields';
 import Honeypot from '@/components/forms/Honeypot';
 import { grievanceOfficer, makeConsentRecord } from '@/lib/privacy';
@@ -156,6 +157,23 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
         </button>
 
         <div className={s.head}>
+          <div className={s.brands}>
+            <span className={s.rdLogo}>
+              <Logo size={30} id="rd-event" />
+            </span>
+            <span className={s.brandX} aria-hidden="true" />
+            {event.organiser.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={event.organiser.logo} alt={event.organiser.name} className={s.brandLogo} height={30} />
+            ) : (
+              <span className={s.orgName}>
+                <span>
+                  Businez<b>excellence</b>
+                </span>
+                <small>StartX LLP</small>
+              </span>
+            )}
+          </div>
           <span className={s.kicker}>
             <span className={s.live} aria-hidden="true" /> {event.dateLabel} · {event.city}
           </span>

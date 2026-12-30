@@ -147,6 +147,52 @@
   background: linear-gradient(160deg, #0f4c41 0%, var(--surface) 90%);
   border-bottom: 1px solid var(--line);
 }
+.brands {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 44px 12px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--mint) 20%, transparent);
+}
+.brandLogo {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+.rdLogo {
+  display: flex;
+  align-items: center;
+}
+.rdLogo svg {
+  height: 30px;
+  width: auto;
+}
+.brandX {
+  width: 1px;
+  height: 28px;
+  background: color-mix(in srgb, var(--ink-2) 25%, transparent);
+}
+.orgName {
+  display: flex;
+  flex-direction: column;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #f4fbf9;
+}
+.orgName b {
+  font-weight: 700;
+  color: #2fd4b6;
+}
+.orgName small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -398,6 +444,11 @@
   .overlay { padding: 0; place-items: end center; }
   .dialog { border-radius: 18px 18px 0 0; max-height: 96dvh; }
   .head, .form, .done { padding-left: 16px; padding-right: 16px; }
+  .brands { gap: 9px; margin-right: 46px; }
+  .rdLogo svg, .brandLogo { height: 24px; }
+  .orgName { font-size: 13.5px; }
+  .orgName small { font-size: 8.5px; }
+  .brandX { height: 22px; flex: none; }
   .grid { grid-template-columns: 1fr 1fr; gap: 8px 10px; }
   .fld input:not([type='file']) { height: 40px; font-size: 15px; }
   .partners { justify-content: flex-start; gap: 10px 22px; }

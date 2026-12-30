@@ -28,7 +28,10 @@ export const event = {
     { role: 'Event & Media Partner', name: 'XkluciB', logo: '/images/partners/xklucib.webp' },
     { role: 'Knowledge Partner', name: 'Shrivastav & Associates', detail: 'Chartered Accountants' },
   ],
-  roles: ['Founder', 'Investor', 'Mentor / Advisor', 'Other'] as const,
+  roles: ['Founder', 'Investor'] as const,
+  /** Brand shown at the top of the form. Put the Businezexcellence logo file in public/images/partners/
+   *  and set its path in `logo` (PNG with transparent background or SVG). Until then the name is shown as text. */
+  organiser: { name: 'Businezexcellence StartX LLP', logo: '' as string },
 } as const;
 
 export const eventEnabled: boolean = event.enabled && process.env.NEXT_PUBLIC_EVENT_BAR !== 'off';
