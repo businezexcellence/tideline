@@ -3,6 +3,7 @@ import { siteUrl } from '@/lib/siteUrl';
 import type { Metadata, Viewport } from 'next';
 import SmoothScroll from '@/components/layout/SmoothScroll';
 import Navbar from '@/components/layout/Navbar';
+import EventBar from '@/components/event/EventBar';
 import Footer from '@/components/layout/Footer';
 import WaterRipple from '@/components/effects/WaterRipple';
 import DesignerCursor from '@/components/effects/DesignerCursor';
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <SmoothScroll>
+          <EventBar />
           <Navbar />
           <div id="main-content" tabIndex={-1}>
             {children}

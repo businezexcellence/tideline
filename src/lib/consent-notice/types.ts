@@ -3,8 +3,8 @@ export type NoticeText = {
   title: string;
   intro: string;
   dataHead: string;
-  /** Order: matching, contact, newsletter, account, security logs */
-  items: [string, string, string, string, string];
+  /** Order: matching, contact, newsletter, event registration, account, security logs */
+  items: [string, string, string, string, string, string];
   consentHead: string;
   consentText: string;
   withdrawHead: string;

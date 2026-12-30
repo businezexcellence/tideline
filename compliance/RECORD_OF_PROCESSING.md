@@ -6,6 +6,7 @@ Grievance Officer: Shilpi Kulshrestha · shilpi.kulshrestha@businezexcellence.co
 | # | Activity | Data Principals | Personal data | Purpose | Basis | Where it is stored | Processors | Retention |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Early-access application (Get matched) | Founders, investors (18+) | Name, work email, role, company/fund, website, stage, sectors, round/ticket, regions | Matching and introductions the person approves | Consent (purpose "matching") | Google Workspace mailbox | Google LLC, Vercel Inc. | Until withdrawal/erasure; 3 years inactive (48h notice) |
+| 2a | Event registration (Pitch Tank) | Founders, investors, guests (18+) | Name, designation, organisation, email, mobile, attending as | Register for the event and contact attendees about it | Consent ("event") | Google Workspace mailbox + private Google Sheet | Google LLC, Vercel Inc. | 12 months after the event |
 | 2 | Contact form | Anyone 18+ | Name, email, company, message | Reply to enquiry | Consent ("enquiry") | Google Workspace mailbox | Google LLC, Vercel Inc. | 12 months after enquiry closed |
 | 3 | Newsletter | Subscribers 18+ | Email | Monthly insights email | Separate optional consent ("insights") | Google Workspace mailbox | Google LLC, Vercel Inc. | Until unsubscribe |
 | 4 | Data rights / grievance requests | Data Principals | Name, email, request details, nominee details | Fulfil rights under s.11–14 | Legal obligation | Google Workspace mailbox | Google LLC, Vercel Inc. | Request + at least 1 year (Rule 8(3)) |

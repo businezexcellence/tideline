@@ -74,6 +74,7 @@ html {
 
 body {
   margin: 0;
+  padding-top: var(--promo-h, 0px);
   background: var(--cream);
   color: var(--ink-2);
   font-family: var(--f-sans);

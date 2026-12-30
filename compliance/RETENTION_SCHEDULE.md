@@ -5,6 +5,7 @@
 |---|---|---|
 | Early-access application emails | While the person is active, max 3 years of inactivity | Email the person 48 hours before erasure (Rule 8), then delete |
 | Contact enquiries | 12 months after the enquiry is closed | Delete |
+| Event registrations (Pitch Tank, 9 Jan 2027) | 12 months after the event (until 9 Jan 2028) | Delete the emails and the Google Sheet rows |
 | Newsletter subscriptions | Until unsubscribe | Delete within 7 days of the request |
 | Data rights / grievance requests | At least 1 year after closing (Rule 8(3)) | Delete |
 | Consent records (form emails) | At least 1 year from the date of consent, or longer while the purpose continues | Delete with the related record |

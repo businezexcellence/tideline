@@ -42,7 +42,7 @@ export function badOrigin(req: Request) {
   try {
     const host = new URL(origin).hostname;
     const self = new URL(req.url).hostname;
-    return !(host === self || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.businezexcellence.com') || host.endsWith('.vercel.app'));
+    return !(host === self || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.businezexcellence.com') || host === 'raisedesk.in' || host === 'www.raisedesk.in' || host.endsWith('.vercel.app'));
   } catch {
     return true;
   }
@@ -128,6 +128,8 @@ export async function deliver(opts: {
   rows: [string, string][];
   replyTo?: string;
   ack?: { to: string; subject: string; lines: string[] };
+  /** Also save the submission as a row in a Google Sheet (see compliance/EVENT_SHEET_SETUP.md). */
+  sheet?: Record<string, string>;
 }) {
   if (typeof opts.honeypot === 'string' && opts.honeypot.trim() !== '') return ok(); // bot: pretend success
   if (badOrigin(opts.req)) return fail(403, 'Forbidden.');
@@ -148,6 +150,8 @@ export async function deliver(opts: {
     console.error(`[${opts.route}] send failed`, e);
     return fail(502, 'We could not send this right now. Please try again, or email us directly.');
   }
+
+  if (opts.sheet) await saveToSheet(opts.route, opts.sheet);
 
   if (opts.ack && ackAllowed(opts.ack.to)) {
     const sign = [
@@ -172,4 +176,29 @@ export async function deliver(opts: {
     }
   }
   return ok();
+}
+
+/**
+ * Appends a row to a Google Sheet through a Google Apps Script web app.
+ * Set EVENT_SHEET_URL and EVENT_SHEET_TOKEN in Vercel. If they are not set, this does nothing:
+ * the registration still reaches the team by email.
+ */
+async function saveToSheet(route: string, row: Record<string, string>) {
+  const url = process.env.EVENT_SHEET_URL;
+  const token = process.env.EVENT_SHEET_TOKEN;
+  if (!url || !token || !url.startsWith('https://script.google.com/')) return;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token, row }),
+      redirect: 'follow',
+      signal: ctrl.signal,
+    });
+    clearTimeout(timer);
+  } catch (e) {
+    console.error(`[${route}] sheet save failed`, e);
+  }
 }

@@ -4,8 +4,8 @@
  * so a change (new grievance officer, new purpose, new processor) is made once.
  */
 
-export const NOTICE_VERSION = '1.0';
-export const NOTICE_EFFECTIVE = '21 December 2026';
+export const NOTICE_VERSION = '1.1';
+export const NOTICE_EFFECTIVE = '30 December 2026';
 
 export const fiduciary = {
   name: 'Businezexcellence StartX LLP',
@@ -32,7 +32,7 @@ export const board = {
 
 /** Rule 3(a)–(b): an itemised description of personal data, each with its specific purpose. */
 export type Purpose = {
-  id: 'matching' | 'enquiry' | 'insights' | 'account' | 'dealsupport' | 'security';
+  id: 'matching' | 'enquiry' | 'insights' | 'event' | 'account' | 'dealsupport' | 'security';
   title: string;
   where: string;
   data: string[];
@@ -85,6 +85,18 @@ export const purposes: Purpose[] = [
     optional: true,
   },
   {
+    id: 'event',
+    title: 'Event registration (Pitch Tank and other Raisedesk events)',
+    where: 'Event registration form in the top bar',
+    data: ['Full name', 'Designation and organisation', 'Email address and mobile number', 'Whether you attend as a founder, investor or guest'],
+    purpose:
+      'To register you for the event, send you the venue, timing and entry details, contact you about changes to the event, and plan seating and pitch slots. We do not share your details with event partners or sponsors.',
+    basis: 'Your consent (Section 6)',
+    consent:
+      'use my name, designation, organisation, email and mobile number to register me for this event and contact me about it by email, phone or WhatsApp.',
+    retention: '12 months after the event, unless you ask us to delete it sooner.',
+  },
+  {
     id: 'account',
     title: 'Your Raisedesk account',
     where: 'Sign in (opening to early-access members)',
@@ -125,7 +137,7 @@ export const purposes: Purpose[] = [
 /** Section 8(2): Data Processors that handle personal data for us. */
 export const processors = [
   { name: 'Vercel Inc.', role: 'Website hosting and server logs', location: 'Global (incl. USA)' },
-  { name: 'Google LLC (Google Workspace)', role: 'Our business email: receives the forms you submit on this site (contact, early access, newsletter, data requests) and the emails you send us, and sends our replies and confirmations', location: 'Global (incl. USA)' },
+  { name: 'Google LLC (Google Workspace)', role: 'Our business email: receives the forms you submit on this site (contact, early access, newsletter, event registration, data requests) and stores event registrations in a Google Sheet and the emails you send us, and sends our replies and confirmations', location: 'Global (incl. USA)' },
   { name: 'Google LLC (Google Fonts)', role: 'Delivers the typefaces used on this site, only if you allow it in Privacy choices; receives your IP address and browser details', location: 'Global (incl. USA)' },
 ] as const;
 

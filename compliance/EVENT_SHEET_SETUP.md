@@ -1,0 +1,64 @@
+# Event registrations → Google Sheet
+
+Every registration from the Pitch Tank popup is:
+1. emailed to the team inbox (MAIL_TO), with the consent record, and
+2. added as a row to a Google Sheet, once the two Vercel variables below are set.
+
+## One-time setup (10 minutes)
+
+1. Sign in to Google with the company account. Create a new Google Sheet named
+   **Raisedesk – Event registrations**. Keep it private (share only with the team).
+2. In the Sheet: **Extensions → Apps Script**. Delete what is there and paste the script below.
+   Change `CHANGE_ME_LONG_RANDOM_TEXT` to a long random password (30+ characters).
+3. Click **Deploy → New deployment → Select type: Web app**.
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+   Click **Deploy**, allow the permissions, and copy the **Web app URL**
+   (it starts with `https://script.google.com/macros/s/`).
+4. In Vercel → Project → **Settings → Environment Variables**, add:
+   - `EVENT_SHEET_URL` = the Web app URL
+   - `EVENT_SHEET_TOKEN` = the same long random password you put in the script
+   Then **Redeploy**.
+5. Test: register once on the website. A row should appear in the Sheet within seconds.
+
+"Anyone" access is safe here: the script only adds a row when the request carries the secret token,
+and the token is stored only in Vercel (never in the browser).
+
+## Apps Script
+
+```javascript
+const TOKEN = 'CHANGE_ME_LONG_RANDOM_TEXT';
+const SHEET_NAME = 'Registrations';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    if (!data || data.token !== TOKEN || typeof data.row !== 'object') {
+      return out({ ok: false });
+    }
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    const keys = Object.keys(data.row);
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(keys);
+      sheet.getRange(1, 1, 1, keys.length).setFontWeight('bold');
+      sheet.setFrozenRows(1);
+    }
+    const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    keys.forEach((k) => { if (header.indexOf(k) === -1) { header.push(k); sheet.getRange(1, header.length).setValue(k).setFontWeight('bold'); } });
+    sheet.appendRow(header.map((h) => (data.row[h] !== undefined ? String(data.row[h]) : '')));
+    return out({ ok: true });
+  } catch (err) {
+    return out({ ok: false });
+  }
+}
+
+function out(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+## DPDP notes
+- Purpose "event" is listed in the privacy policy and the 22-language consent notice (v1.1).
+- Keep registrations for 12 months after the event, then delete the rows (retention schedule).
+- Do not share the Sheet with event partners or sponsors; the notice says we do not.
