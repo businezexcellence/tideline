@@ -1,5 +1,5 @@
 import { consentLines, deliver, fail, isEmail, isName, line, readJson, str, type ConsentIn } from '@/lib/server/forms';
-import { event, eventIsLive } from '@/lib/event';
+import { event, eventEnabled } from '@/lib/event';
 
 export const runtime = 'nodejs';
 
@@ -17,7 +17,7 @@ function cleanPhone(v: unknown) {
 const cell = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
 
 export async function POST(req: Request) {
-  if (!eventIsLive()) return fail(410, `Registrations for ${event.name} are closed.`);
+  if (!eventEnabled) return fail(410, `Registrations for ${event.name} are closed.`);
   const b = await readJson(req);
   if (!b) return fail(400, 'Invalid request.');
 
