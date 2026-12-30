@@ -11,7 +11,7 @@ export const fiduciary = {
   name: 'Businezexcellence StartX LLP',
   address: 'Anthurium Office Space, Sector 73, Noida, Uttar Pradesh 201307, India',
   product: 'Raisedesk',
-  website: 'https://raisedesk.businezexcellence.com',
+  website: 'https://raisedesk.in',
 } as const;
 
 export const grievanceOfficer = {

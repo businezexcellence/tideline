@@ -154,7 +154,7 @@ export async function deliver(opts: {
       '',
       '— Raisedesk, a product of Businezexcellence StartX LLP',
       `Questions about your data? ${grievanceOfficer.name}, Grievance Officer: ${grievanceOfficer.email}`,
-      'Your data rights: https://raisedesk.businezexcellence.com/your-rights',
+      'Your data rights: https://raisedesk.in/your-rights',
     ];
     const lines = [...opts.ack.lines, ...sign];
     try {
