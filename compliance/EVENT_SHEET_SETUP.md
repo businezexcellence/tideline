@@ -1,8 +1,9 @@
 # Event registrations → Google Sheet
 
 Every registration from the Pitch Tank popup is:
-1. emailed to the team inbox (MAIL_TO), with the consent record, and
-2. added as a row to a Google Sheet, once the two Vercel variables below are set.
+1. emailed to the team inbox (MAIL_TO), with the consent record and the founder's pitch deck attached, and
+2. added as a row to a Google Sheet, once the two Vercel variables below are set. Pitch decks are saved
+   in a private Google Drive folder ("Pitch Tank decks") and the row gets a link to the file.
 
 ## One-time setup (10 minutes)
 
@@ -19,7 +20,11 @@ Every registration from the Pitch Tank popup is:
    - `EVENT_SHEET_URL` = the Web app URL
    - `EVENT_SHEET_TOKEN` = the same long random password you put in the script
    Then **Redeploy**.
-5. Test: register once on the website. A row should appear in the Sheet within seconds.
+5. Test: register once on the website as a Founder with a small PDF. A row should appear in the Sheet
+   within seconds, with a "Pitch deck link" to the file in the "Pitch Tank decks" Drive folder.
+
+If you already deployed the older script: paste this new version, then **Deploy → Manage deployments →
+Edit (pencil) → Version: New version → Deploy**. The URL stays the same. Google will ask for Drive permission once.
 
 "Anyone" access is safe here: the script only adds a row when the request carries the secret token,
 and the token is stored only in Vercel (never in the browser).
@@ -29,6 +34,12 @@ and the token is stored only in Vercel (never in the browser).
 ```javascript
 const TOKEN = 'CHANGE_ME_LONG_RANDOM_TEXT';
 const SHEET_NAME = 'Registrations';
+const DECK_FOLDER = 'Pitch Tank decks';
+
+function deckFolder() {
+  const it = DriveApp.getFoldersByName(DECK_FOLDER);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(DECK_FOLDER);
+}
 
 function doPost(e) {
   try {
@@ -38,6 +49,11 @@ function doPost(e) {
     }
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    if (data.file && data.file.base64) {
+      const blob = Utilities.newBlob(Utilities.base64Decode(data.file.base64), data.file.type, data.file.name);
+      const saved = deckFolder().createFile(blob);
+      data.row['Pitch deck link'] = saved.getUrl();
+    }
     const keys = Object.keys(data.row);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(keys);
@@ -61,4 +77,4 @@ function out(obj) {
 ## DPDP notes
 - Purpose "event" is listed in the privacy policy and the 22-language consent notice (v1.1).
 - Keep registrations for 12 months after the event, then delete the rows (retention schedule).
-- Do not share the Sheet with event partners or sponsors; the notice says we do not.
+- Do not share the Sheet or the decks folder with event partners, sponsors or investors without the founder's permission; the notice says we do not.

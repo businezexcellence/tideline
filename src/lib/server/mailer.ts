@@ -21,7 +21,8 @@ const transporter = mailConfigured
     })
   : null;
 
-export type Mail = { to?: string; subject: string; text: string; html: string; replyTo?: string };
+export type Attachment = { filename: string; content: Buffer; contentType: string };
+export type Mail = { to?: string; subject: string; text: string; html: string; replyTo?: string; attachments?: Attachment[] };
 
 export async function sendMail(m: Mail) {
   if (!transporter || !user) throw new Error('MAIL_NOT_CONFIGURED');
@@ -32,5 +33,6 @@ export async function sendMail(m: Mail) {
     subject: m.subject,
     text: m.text,
     html: m.html,
+    attachments: m.attachments,
   });
 }

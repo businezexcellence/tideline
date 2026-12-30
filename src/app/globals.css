@@ -347,3 +347,8 @@ html.tl-cursor-on [contenteditable='true'] {
   font-weight: 600;
   color: var(--mint);
 }
+
+/* While the event registration form is open, the privacy banner waits behind it. */
+html[data-event-modal] section[aria-labelledby='rd-consent-title'] {
+  display: none !important;
+}

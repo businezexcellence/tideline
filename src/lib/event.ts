@@ -11,13 +11,19 @@ export const event = {
   id: 'pitch-tank-2027',
   enabled: true,
   name: 'Pitch Tank',
-  host: 'Shilpi Kulshrestha',
+  hostedBy: 'Curated & hosted by Raisedesk, a Businezexcellence StartX LLP initiative',
   dateLabel: '9 January 2027',
   shortDate: 'Sat, 9 Jan 2027',
   city: 'Noida',
   tagline: 'Founders pitch live to angel investors and funds',
-  description:
-    'A live pitch event where early-stage founders pitch to angel investors and funds, hosted by Shilpi Kulshrestha and the Raisedesk team. Register to attend as a founder, an investor or a guest. We will email you the venue, timing and next steps.',
+  description: 'Early-stage founders pitch live to angel investors and funds. Venue and timing will be emailed to you after you register.',
+  /** Pitch deck upload (founders). Vercel accepts up to 4.5 MB per request, so files are capped at 4 MB. */
+  deck: {
+    requiredFor: 'Founder',
+    maxBytes: 4 * 1024 * 1024,
+    accept: '.pdf,.ppt,.pptx,.doc,.docx',
+    types: ['pdf', 'ppt', 'pptx', 'doc', 'docx'],
+  },
   partners: [
     { role: 'Event & Media Partner', name: 'XkluciB', logo: '/images/partners/xklucib.webp' },
     { role: 'Knowledge Partner', name: 'Shrivastav & Associates', detail: 'Chartered Accountants' },

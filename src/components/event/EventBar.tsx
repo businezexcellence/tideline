@@ -6,11 +6,14 @@ import { event, eventEnabled } from '@/lib/event';
 import EventRegister from './EventRegister';
 import s from './event.module.css';
 
+/** Remembers that this browser has already seen the automatic popup. */
+const SEEN_KEY = `rd-event-popup-${event.id}`;
+
 /**
  * Moving announcement bar above the navbar, on the home page only.
  * It stays on until an admin switches it off (see lib/event.ts).
- * Clicking anywhere on it opens the registration popup. A shared link to
- * "/?register=pitch-tank" (or "/#register") opens the popup directly.
+ * Clicking anywhere on it opens the registration popup. The popup also opens by itself on a
+ * visitor's first visit, and from the QR code / shared link "/?register=pitch-tank" (or "/#register").
  */
 export default function EventBar() {
   const pathname = usePathname();
@@ -19,14 +22,32 @@ export default function EventBar() {
   const [open, setOpen] = useState(false);
   const barRef = useRef<HTMLButtonElement>(null);
 
-  // Open the form straight away from a shared registration link.
+  // Open the form straight away from a shared link or QR code, and once
+  // automatically for every visitor's first visit to the home page.
   useEffect(() => {
     if (!show) return;
     const q = new URLSearchParams(window.location.search).get('register');
+    let timer: number | undefined;
     if (q === 'pitch-tank' || window.location.hash === '#register') setOpen(true);
+    else {
+      let seen = false;
+      try {
+        seen = localStorage.getItem(SEEN_KEY) === '1';
+      } catch {}
+      if (!seen)
+        timer = window.setTimeout(() => {
+          setOpen(true);
+          try {
+            localStorage.setItem(SEEN_KEY, '1');
+          } catch {}
+        }, 900);
+    }
     const onHash = () => window.location.hash === '#register' && setOpen(true);
     window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      if (timer) window.clearTimeout(timer);
+    };
   }, [show]);
 
   // Push the fixed navbar and the page down by the bar's height.

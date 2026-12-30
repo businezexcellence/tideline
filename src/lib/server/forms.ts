@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { mailConfigured, sendMail } from './mailer';
+import { mailConfigured, sendMail, type Attachment } from './mailer';
 import { NOTICE_VERSION, grievanceOfficer } from '@/lib/privacy';
 
 /* ---------------- small helpers shared by every form route ---------------- */
@@ -56,7 +56,7 @@ const esc = (t: string) =>
 
 /** In-memory rate limits (per server instance). Add a Vercel Firewall rule for a hard limit across instances. */
 const hits = new Map<string, number[]>();
-export function rateLimited(req: Request, route: string) {
+export function rateLimited(req: Request, route: string, max = 5) {
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
   const key = `${route}:${ip}`;
   const now = Date.now();
@@ -64,7 +64,7 @@ export function rateLimited(req: Request, route: string) {
   recent.push(now);
   hits.set(key, recent);
   if (hits.size > 5000) hits.clear();
-  return recent.length > 5;
+  return recent.length > max;
 }
 
 /** Max 3 acknowledgement emails per recipient per hour, so nobody can flood someone else’s inbox via our forms. */
@@ -130,12 +130,16 @@ export async function deliver(opts: {
   ack?: { to: string; subject: string; lines: string[] };
   /** Also save the submission as a row in a Google Sheet (see compliance/EVENT_SHEET_SETUP.md). */
   sheet?: Record<string, string>;
+  /** Files attached to the team email (and saved to Google Drive through the sheet script). */
+  attachments?: Attachment[];
+  /** Submissions allowed per IP address in 10 minutes (default 5). */
+  rateMax?: number;
 }) {
   if (typeof opts.honeypot === 'string' && opts.honeypot.trim() !== '') return ok(); // bot: pretend success
   if (badOrigin(opts.req)) return fail(403, 'Forbidden.');
   // Humans take a few seconds to fill a form; scripts posting directly do not.
   if (typeof opts.elapsed !== 'number' || opts.elapsed < 1500) return ok(); // silently drop
-  if (rateLimited(opts.req, opts.route)) return fail(429, 'Too many attempts. Please wait a few minutes and try again.');
+  if (rateLimited(opts.req, opts.route, opts.rateMax)) return fail(429, 'Too many attempts. Please wait a few minutes and try again.');
   if (!mailConfigured) return fail(503, 'MAIL_NOT_CONFIGURED');
 
   const body = table(opts.rows);
@@ -145,13 +149,14 @@ export async function deliver(opts: {
       text: body.text,
       html: `<h2 style="font-family:Arial,sans-serif">${esc(opts.subject)}</h2>${body.html}`,
       replyTo: opts.replyTo,
+      attachments: opts.attachments,
     });
   } catch (e) {
     console.error(`[${opts.route}] send failed`, e);
     return fail(502, 'We could not send this right now. Please try again, or email us directly.');
   }
 
-  if (opts.sheet) await saveToSheet(opts.route, opts.sheet);
+  if (opts.sheet) await saveToSheet(opts.route, opts.sheet, opts.attachments?.[0]);
 
   if (opts.ack && ackAllowed(opts.ack.to)) {
     const sign = [
@@ -183,17 +188,21 @@ export async function deliver(opts: {
  * Set EVENT_SHEET_URL and EVENT_SHEET_TOKEN in Vercel. If they are not set, this does nothing:
  * the registration still reaches the team by email.
  */
-async function saveToSheet(route: string, row: Record<string, string>) {
+async function saveToSheet(route: string, row: Record<string, string>, file?: Attachment) {
   const url = process.env.EVENT_SHEET_URL;
   const token = process.env.EVENT_SHEET_TOKEN;
   if (!url || !token || !url.startsWith('https://script.google.com/')) return;
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 8000);
+    const timer = setTimeout(() => ctrl.abort(), file ? 20000 : 8000);
     await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ token, row }),
+      body: JSON.stringify({
+        token,
+        row,
+        file: file ? { name: file.filename, type: file.contentType, base64: file.content.toString('base64') } : undefined,
+      }),
       redirect: 'follow',
       signal: ctrl.signal,
     });

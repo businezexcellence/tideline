@@ -5,34 +5,39 @@ import { createPortal } from 'react-dom';
 import { event } from '@/lib/event';
 import ConsentFields, { consentError, emptyConsent } from '@/components/privacy/ConsentFields';
 import Honeypot from '@/components/forms/Honeypot';
-import { makeConsentRecord } from '@/lib/privacy';
-import { submitForm } from '@/lib/submit';
+import { grievanceOfficer, makeConsentRecord } from '@/lib/privacy';
 import f from '@/components/forms/forms.module.css';
 import s from './event.module.css';
 
 type Role = (typeof event.roles)[number];
 
+const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
+
 export default function EventRegister({ onClose }: { onClose: () => void }) {
   const [form, setForm] = useState({ name: '', designation: '', organisation: '', email: '', phone: '' });
   const [role, setRole] = useState<Role | ''>('');
+  const [deck, setDeck] = useState<File | null>(null);
   const [consent, setConsent] = useState(emptyConsent);
   const [hp, setHp] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
   const dialogRef = useRef<HTMLDivElement>(null);
-  const firstRef = useRef<HTMLInputElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [mounted, setMounted] = useState(false);
+  const needsDeck = role === event.deck.requiredFor;
 
   useEffect(() => setMounted(true), []);
 
-  // Lock page scroll, focus the first field, close on Escape, keep Tab inside the dialog.
+  // Lock page scroll, close on Escape, keep Tab inside the dialog.
   useEffect(() => {
     if (!mounted) return;
     const prev = document.activeElement as HTMLElement | null;
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
-    document.documentElement.setAttribute('data-lenis-prevent', '');
-    firstRef.current?.focus();
+    // Hide the cookie/privacy banner while the form is open so it cannot cover the Register button.
+    // It comes back as soon as the form closes.
+    document.documentElement.setAttribute('data-event-modal', '');
+    dialogRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key !== 'Tab' || !dialogRef.current) return;
@@ -51,7 +56,7 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = overflow;
-      document.documentElement.removeAttribute('data-lenis-prevent');
+      document.documentElement.removeAttribute('data-event-modal');
       window.removeEventListener('keydown', onKey);
       prev?.focus?.();
     };
@@ -59,25 +64,61 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm((v) => ({ ...v, [k]: e.target.value }));
 
+  const pickDeck = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    const errs = { ...errors };
+    delete errs.deck;
+    if (file) {
+      const ext = (file.name.split('.').pop() ?? '').toLowerCase();
+      if (!(event.deck.types as readonly string[]).includes(ext)) errs.deck = 'Please choose a PDF, PPT, PPTX, DOC or DOCX file.';
+      else if (file.size > event.deck.maxBytes) errs.deck = `This file is ${mb(file.size)}. Please upload a file under 4 MB (export as PDF to make it smaller).`;
+    }
+    setErrors(errs);
+    setDeck(errs.deck ? null : file);
+    if (errs.deck && fileRef.current) fileRef.current.value = '';
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs: Record<string, string> = {};
+    if (!role) errs.role = 'Please choose how you will attend.';
     if (!form.name.trim()) errs.name = 'Please enter your name.';
     if (!form.designation.trim()) errs.designation = 'Please enter your designation.';
     if (!/^\S+@\S+\.\S+$/.test(form.email)) errs.email = 'Please enter a valid email address.';
     const digits = form.phone.replace(/[^\d]/g, '');
     if (digits.length < 10 || digits.length > 15) errs.phone = 'Please enter a valid mobile number.';
-    if (!role) errs.role = 'Please choose how you will attend.';
+    if (needsDeck && !deck) errs.deck = errors.deck || 'Please attach your pitch deck.';
     const cErr = consentError(consent);
     if (cErr) errs.consent = cErr;
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
     setStatus('sending');
-    const consentRecord = makeConsentRecord(['event'], window.location.pathname);
-    const res = await submitForm('/api/event-register', { ...form, role, consentRecord, hp });
-    if (!res.ok) {
-      setErrors({ form: res.error });
+    const body = new FormData();
+    Object.entries(form).forEach(([k, v]) => body.append(k, v));
+    body.append('role', role);
+    body.append('hp', hp);
+    body.append('_t', String(Math.round(performance.now())));
+    body.append('consentRecord', JSON.stringify(makeConsentRecord(['event'], window.location.pathname)));
+    if (deck && needsDeck) body.append('deck', deck);
+
+    let error = '';
+    try {
+      const res = await fetch('/api/event-register', { method: 'POST', body });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!(res.ok && data.ok)) {
+        error =
+          data.error === 'MAIL_NOT_CONFIGURED'
+            ? `Registration is being set up. Please email ${grievanceOfficer.email} for now.`
+            : res.status === 413
+              ? 'The pitch deck is too large. Please upload a file under 4 MB.'
+              : data.error || 'Something went wrong. Please try again.';
+      }
+    } catch {
+      error = `We could not reach the server. Check your connection, or email ${grievanceOfficer.email}.`;
+    }
+    if (error) {
+      setErrors({ form: error });
       setStatus('idle');
       return;
     }
@@ -86,74 +127,69 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
 
   if (!mounted) return null;
 
+  const partners = (
+    <div className={s.partners}>
+      {event.partners.map((p) => (
+        <div key={p.name} className={s.partner}>
+          <span className={s.partnerRole}>{p.role}</span>
+          {'logo' in p && p.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={p.logo} alt={p.name} className={s.partnerLogo} width={120} height={33} />
+          ) : (
+            <span className={s.partnerName}>
+              {p.name}
+              {'detail' in p && p.detail && <small>{p.detail}</small>}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+
   return createPortal(
     <div className={s.overlay} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={dialogRef} className={s.dialog} role="dialog" aria-modal="true" aria-labelledby="event-title" data-lenis-prevent>
+      <div ref={dialogRef} tabIndex={-1} className={s.dialog} role="dialog" aria-modal="true" aria-labelledby="event-title" data-lenis-prevent>
         <button type="button" className={s.close} onClick={onClose} aria-label="Close registration form">
-          <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
             <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
         </button>
 
         <div className={s.head}>
           <span className={s.kicker}>
-            <span className={s.live} aria-hidden="true" /> Live event · {event.city}
+            <span className={s.live} aria-hidden="true" /> {event.dateLabel} · {event.city}
           </span>
           <h2 id="event-title" className={s.title}>
             {event.name}
           </h2>
-          <p className={s.when}>
-            {event.dateLabel} · {event.city}
-          </p>
           <p className={s.desc}>{event.description}</p>
-          <div className={s.partners}>
-            {event.partners.map((p) => (
-              <div key={p.name} className={s.partner}>
-                <span className={s.partnerRole}>{p.role}</span>
-                {'logo' in p && p.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.logo} alt={p.name} className={s.partnerLogo} width={160} height={45} />
-                ) : (
-                  <span className={s.partnerName}>
-                    {p.name}
-                    {'detail' in p && p.detail && <small>{p.detail}</small>}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
+          <p className={s.hosted}>{event.hostedBy}</p>
         </div>
 
         {status === 'sent' ? (
           <div className={s.done} role="status">
             <span className={s.tick} aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24">
+              <svg width="28" height="28" viewBox="0 0 24 24">
                 <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
             <h3>You are registered</h3>
             <p>
-              Thank you, {form.name.split(' ')[0]}. We have emailed a confirmation to {form.email}. The venue, timing and entry details will follow
-              before {event.dateLabel}.
+              Thank you, {form.name.split(' ')[0]}. We have emailed a confirmation to {form.email}. Venue and timing will follow before{' '}
+              {event.dateLabel}.
             </p>
             <button type="button" className="btn btn-primary" onClick={onClose}>
               Done
             </button>
+            {partners}
           </div>
         ) : (
           <form className={s.form} onSubmit={submit} noValidate>
-            <div className={f.field}>
-              <span className={f.label}>I will attend as</span>
-              <div className={f.chips} role="radiogroup" aria-label="I will attend as">
+            <div className={s.roleRow}>
+              <span className={s.lbl}>I will attend as</span>
+              <div className={s.roles} role="radiogroup" aria-label="I will attend as">
                 {event.roles.map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    role="radio"
-                    aria-checked={role === r}
-                    className={`${f.chip} ${role === r ? f.chipOn : ''}`}
-                    onClick={() => setRole(r)}
-                  >
+                  <button key={r} type="button" role="radio" aria-checked={role === r} className={role === r ? s.roleOn : ''} onClick={() => setRole(r)}>
                     {r}
                   </button>
                 ))}
@@ -161,38 +197,47 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
               {errors.role && <span className={f.error}>{errors.role}</span>}
             </div>
 
-            <div className={f.row2}>
-              <label className={f.field}>
-                <span className={f.label}>Full name</span>
-                <input ref={firstRef} className={f.input} value={form.name} onChange={set('name')} autoComplete="name" />
+            <div className={s.grid}>
+              <label className={s.fld}>
+                <span className={s.lbl}>Full name</span>
+                <input value={form.name} onChange={set('name')} autoComplete="name" />
                 {errors.name && <span className={f.error}>{errors.name}</span>}
               </label>
-              <label className={f.field}>
-                <span className={f.label}>Designation</span>
-                <input className={f.input} value={form.designation} onChange={set('designation')} autoComplete="organization-title" placeholder="e.g. Founder & CEO" />
+              <label className={s.fld}>
+                <span className={s.lbl}>Designation</span>
+                <input value={form.designation} onChange={set('designation')} autoComplete="organization-title" placeholder="Founder & CEO" />
                 {errors.designation && <span className={f.error}>{errors.designation}</span>}
               </label>
-            </div>
-
-            <label className={f.field}>
-              <span className={f.label}>Company or fund (optional)</span>
-              <input className={f.input} value={form.organisation} onChange={set('organisation')} autoComplete="organization" />
-            </label>
-
-            <div className={f.row2}>
-              <label className={f.field}>
-                <span className={f.label}>Email ID</span>
-                <input className={f.input} type="email" value={form.email} onChange={set('email')} autoComplete="email" inputMode="email" />
+              <label className={s.fld}>
+                <span className={s.lbl}>Email ID</span>
+                <input type="email" value={form.email} onChange={set('email')} autoComplete="email" inputMode="email" />
                 {errors.email && <span className={f.error}>{errors.email}</span>}
               </label>
-              <label className={f.field}>
-                <span className={f.label}>Mobile number</span>
-                <input className={f.input} type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210" />
+              <label className={s.fld}>
+                <span className={s.lbl}>Mobile number</span>
+                <input type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210" />
                 {errors.phone && <span className={f.error}>{errors.phone}</span>}
               </label>
+              <label className={`${s.fld} ${s.span2}`}>
+                <span className={s.lbl}>Startup, company or fund (optional)</span>
+                <input value={form.organisation} onChange={set('organisation')} autoComplete="organization" />
+              </label>
+              {needsDeck && (
+                <div className={`${s.fld} ${s.span2}`}>
+                  <span className={s.lbl}>Pitch deck · PDF, PPT or DOC, up to 4 MB</span>
+                  <label className={`${s.file} ${deck ? s.fileOn : ''}`}>
+                    <input ref={fileRef} type="file" accept={event.deck.accept} onChange={pickDeck} />
+                    <span className={s.fileBtn}>{deck ? 'Change file' : 'Choose file'}</span>
+                    <span className={s.fileName}>{deck ? `${deck.name} · ${mb(deck.size)}` : 'No file chosen'}</span>
+                  </label>
+                  {errors.deck && <span className={f.error}>{errors.deck}</span>}
+                </div>
+              )}
             </div>
 
-            <ConsentFields purpose="event" value={consent} onChange={setConsent} idPrefix="event" />
+            <div className={s.consentWrap}>
+              <ConsentFields purpose="event" value={consent} onChange={setConsent} idPrefix="event" />
+            </div>
             {errors.consent && (
               <span className={f.error} role="alert">
                 {errors.consent}
@@ -206,11 +251,11 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
               </span>
             )}
             <button type="submit" className={`btn btn-primary ${s.submit}`} disabled={status === 'sending'}>
-              {status === 'sending' ? 'Registering…' : `Register for ${event.name}`}
+              {status === 'sending' ? (needsDeck ? 'Uploading…' : 'Registering…') : `Register for ${event.name}`}
             </button>
+            {partners}
           </form>
         )}
-
       </div>
     </div>,
     document.body,
