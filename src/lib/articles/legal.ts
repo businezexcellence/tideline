@@ -131,7 +131,7 @@ export const dpdpForFundraising: Article = {
       'Internal policies on access control, retention and deletion.',
     ] },
     { type: 'tip', title: 'Check your readiness in 10 minutes', text: 'The free DPDP readiness scorecard on our DPDPA compliance hub gives you a score and a list of gaps to close before diligence starts.' },
-    { type: 'links', title: 'Free DPDP resources from Businezexcellence', items: [
+    { type: 'links', title: 'Free DPDP resources from BusinezExcellence', items: [
       { label: 'DPDP readiness scorecard', href: `${D}/scorecard`, note: 'Self-assessment with a score and next steps' },
       { label: 'DPDP document generator', href: `${D}/generator`, note: 'Draft a privacy policy and related documents' },
       { label: 'Data breach response under the DPDP Rules', href: `${D}/insight/data-breach-response-dpdp`, note: 'A step-by-step playbook' },

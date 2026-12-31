@@ -1,7 +1,7 @@
 # Raisedesk — DPDP Act compliance pack (internal)
 
 Internal documents for Raisedesk (raisedesk.businezexcellence.com), a product of
-Businezexcellence StartX LLP. Not published on the website.
+BusinezExcellence StartX LLP. Not published on the website.
 
 | Document | What it is for | DPDP reference |
 |---|---|---|

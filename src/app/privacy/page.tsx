@@ -8,7 +8,7 @@ import { NOTICE_EFFECTIVE, board, fiduciary, grievanceOfficer as g } from '@/lib
 export const metadata: Metadata = {
   title: 'Privacy policy',
   description:
-    'How Raisedesk (Businezexcellence StartX LLP) collects, uses, keeps and protects personal data under India’s DPDP Act, 2023 and DPDP Rules, 2025.',
+    'How Raisedesk (BusinezExcellence StartX LLP) collects, uses, keeps and protects personal data under India’s DPDP Act, 2023 and DPDP Rules, 2025.',
   alternates: { canonical: '/privacy' },
 };
 
@@ -132,7 +132,7 @@ const sections: LegalSection[] = [
   },
   {
     title: 'Learn more about the DPDP Act',
-    body: 'Our sister site, the Legal Galaxy DPDPA compliance hub by Businezexcellence StartX LLP, explains the law in plain language:',
+    body: 'Our sister site, the Legal Galaxy DPDPA compliance hub by BusinezExcellence StartX LLP, explains the law in plain language:',
     content: (
       <ul>
         <li><a href={dpdp.provisions}>Key provisions of the DPDP Act, 2023</a>, chapter by chapter</li>

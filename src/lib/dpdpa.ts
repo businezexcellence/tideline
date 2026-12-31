@@ -1,6 +1,6 @@
 /**
  * Links to our sister site, the Legal Galaxy DPDPA compliance hub
- * (dpdpa.businezexcellence.com, also by Businezexcellence StartX LLP).
+ * (dpdpa.businezexcellence.com, also by BusinezExcellence StartX LLP).
  * Every path here is taken from that site's sitemap.xml (checked 22 Dec 2026).
  * Keep all links to it in this file so a URL change is fixed in one place.
  */

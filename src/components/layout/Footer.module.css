@@ -274,3 +274,36 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.cobrand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.cobrandX {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--on-deep);
+  opacity: 0.6;
+}
+.cobrandX::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.orgLink {
+  display: inline-flex;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.orgLink:hover { opacity: 0.85; }

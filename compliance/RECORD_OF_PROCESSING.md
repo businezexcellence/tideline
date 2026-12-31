@@ -1,6 +1,6 @@
 # Record of processing activities — Raisedesk
 
-Data Fiduciary: Businezexcellence StartX LLP, Anthurium Office Space, Sector 73, Noida, UP 201307
+Data Fiduciary: BusinezExcellence StartX LLP, Anthurium Office Space, Sector 73, Noida, UP 201307
 Grievance Officer: Shilpi Kulshrestha · shilpi.kulshrestha@businezexcellence.com · +91 88001 38008
 
 | # | Activity | Data Principals | Personal data | Purpose | Basis | Where it is stored | Processors | Retention |

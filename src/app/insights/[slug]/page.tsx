@@ -87,7 +87,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
     mainEntityOfPage: `${siteUrl}/insights/${a.slug}`,
     image: `${siteUrl}/og-image-v2.jpg`,
     author: { '@type': 'Organization', name: 'Raisedesk', url: siteUrl },
-    publisher: { '@type': 'Organization', name: 'Businezexcellence StartX LLP', logo: { '@type': 'ImageObject', url: `${siteUrl}/icon-512.png` } },
+    publisher: { '@type': 'Organization', name: 'BusinezExcellence StartX LLP', logo: { '@type': 'ImageObject', url: `${siteUrl}/icon-512.png` } },
   };
 
   return (
@@ -126,7 +126,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
               <b>Raising now? Let us handle the deal work.</b>
               <p>
                 Transaction support, investor discussions, term sheet and SHA review, and calls on your behalf — from the company secretarial and transaction team at
-                Businezexcellence StartX LLP.
+                BusinezExcellence StartX LLP.
               </p>
               <Link href="/deal-support" className="btn btn-primary">See deal support</Link>
             </aside>

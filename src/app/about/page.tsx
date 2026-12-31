@@ -10,7 +10,7 @@ import { aboutPage as p } from '@/lib/pages';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Raisedesk is built by Businezexcellence StartX LLP, Noida, to make founder–investor fit visible, explainable and fast.',
+    'Raisedesk is built by BusinezExcellence StartX LLP, Noida, to make founder–investor fit visible, explainable and fast.',
   alternates: { canonical: '/about' },
 };
 
@@ -24,9 +24,9 @@ export default function AboutPage() {
       <TeamGrid team={p.team} />
       <FeatureGrid
         id="ecosystem"
-        eyebrow="Also from Businezexcellence"
+        eyebrow="Also from BusinezExcellence"
         title="More ways we *help* *founders.*"
-        text="Raisedesk is one part of Businezexcellence StartX LLP. Our team also runs Legal Galaxy, India’s free DPDP Act compliance hub."
+        text="Raisedesk is one part of BusinezExcellence StartX LLP. Our team also runs Legal Galaxy, India’s free DPDP Act compliance hub."
         items={[
           { icon: 'handshake', title: 'Deal support', text: 'Transactions, investor discussions, SHA review and calls on your behalf.', href: '/deal-support' },
           { icon: 'shield', title: 'DPDPA compliance hub', text: 'Plain-language guides to India’s Digital Personal Data Protection Act and Rules.', href: 'https://dpdpa.businezexcellence.com/' },

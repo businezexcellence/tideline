@@ -151,8 +151,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 44px 12px 0;
-  padding-bottom: 12px;
+  margin: 0 44px 14px 0;
+  padding-bottom: 14px;
   border-bottom: 1px solid color-mix(in srgb, var(--mint) 20%, transparent);
 }
 .brandLogo {
@@ -165,7 +165,7 @@
   align-items: center;
 }
 .rdLogo svg {
-  height: 30px;
+  height: 40px;
   width: auto;
 }
 .brandX {
@@ -492,7 +492,7 @@
   .dialog { border-radius: 18px 18px 0 0; max-height: 96dvh; }
   .head, .form, .done { padding-left: 16px; padding-right: 16px; }
   .brands { gap: 9px; margin-right: 46px; }
-  .rdLogo svg, .brandLogo { height: 24px; }
+  .rdLogo svg, .brandLogo { height: 25px; }
   .orgName { font-size: 13.5px; }
   .orgIcon { width: 24px; height: 24px; }
   .org { gap: 7px; }

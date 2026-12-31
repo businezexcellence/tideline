@@ -7,6 +7,7 @@ import { useLenis } from 'lenis/react';
 import { brand, footerGroups } from '@/lib/site';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
 import Logo from '@/components/ui/Logo';
+import OrgLogo from '@/components/brand/OrgLogo';
 import { makeConsentRecord } from '@/lib/privacy';
 import { submitForm } from '@/lib/submit';
 import Honeypot from '@/components/forms/Honeypot';
@@ -30,9 +31,15 @@ export default function Footer() {
       <div className={styles.inner}>
         <div className={styles.top}>
           <div className={styles.brandCol}>
-            <Link href="/" className={styles.logo} aria-label={`${brand.name} home`}>
-              <Logo light id="rd-foot" />
-            </Link>
+            <div className={styles.cobrand}>
+              <Link href="/" className={styles.logo} aria-label={`${brand.name} home`}>
+                <Logo light id="rd-foot" />
+              </Link>
+              <span className={styles.cobrandX}>An initiative of</span>
+              <a href="https://businezexcellence.com" target="_blank" rel="noreferrer" className={styles.orgLink} aria-label="BusinezExcellence StartX LLP website">
+                <OrgLogo size="lg" />
+              </a>
+            </div>
             <p className={styles.tagline}>
               Fundraising support and investor introductions for Indian startups. A product of {brand.company}.
             </p>
@@ -151,15 +158,15 @@ export default function Footer() {
         <div className={styles.bottom}>
           <span>© {new Date().getFullYear()} {brand.name}, a product of {brand.company}. All rights reserved.</span>
           <div className={styles.social}>
-            <a href="https://www.linkedin.com/company/businezexcellence-com/" target="_blank" rel="noreferrer" aria-label="Businezexcellence on LinkedIn">
+            <a href="https://www.linkedin.com/company/businezexcellence-com/" target="_blank" rel="noreferrer" aria-label="BusinezExcellence on LinkedIn">
               <Icon name="linkedin" size={18} />
             </a>
-            <a href="https://www.youtube.com/@businezexcellence" target="_blank" rel="noreferrer" aria-label="Businezexcellence on YouTube">
+            <a href="https://www.youtube.com/@businezexcellence" target="_blank" rel="noreferrer" aria-label="BusinezExcellence on YouTube">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
               </svg>
             </a>
-            <a href="https://www.instagram.com/businezexcellence/" target="_blank" rel="noreferrer" aria-label="Businezexcellence on Instagram">
+            <a href="https://www.instagram.com/businezexcellence/" target="_blank" rel="noreferrer" aria-label="BusinezExcellence on Instagram">
               <Icon name="instagram" size={18} />
             </a>
           </div>

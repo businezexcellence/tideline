@@ -5,7 +5,7 @@ type SetName = keyof typeof dpdpSets;
 
 /**
  * "From our DPDPA compliance hub" block: contextual links to our sister site,
- * dpdpa.businezexcellence.com (Legal Galaxy, Businezexcellence StartX LLP).
+ * dpdpa.businezexcellence.com (Legal Galaxy, BusinezExcellence StartX LLP).
  */
 export default function DpdpResources({ set, id = 'dpdp-resources' }: { set: SetName; id?: string }) {
   const d = dpdpSets[set];

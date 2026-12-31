@@ -92,7 +92,7 @@ export default function NoticeViewer() {
             transition={{ duration: 0.45, ease }}
           >
             <p className={s.meta} dir="ltr" lang="en">
-              Raisedesk · Businezexcellence StartX LLP · Version {NOTICE_VERSION} · Effective {NOTICE_EFFECTIVE}
+              Raisedesk · BusinezExcellence StartX LLP · Version {NOTICE_VERSION} · Effective {NOTICE_EFFECTIVE}
               {code !== 'en' && ` · ${lang.english}`}
             </p>
             <h2 className={s.title}>{t.title}</h2>

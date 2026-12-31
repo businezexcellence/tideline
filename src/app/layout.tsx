@@ -15,13 +15,13 @@ import './globals.css';
 
 const shareTitle = 'Raisedesk — Capital finds its direction';
 const shareText =
-  'We connect founders with investors who fit their stage, sector and round. Every match is scored on five factors and reviewed by our team. A product of Businezexcellence StartX LLP.';
+  'We connect founders with investors who fit their stage, sector and round. Every match is scored on five factors and reviewed by our team. A product of BusinezExcellence StartX LLP.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: 'Raisedesk',
-  authors: [{ name: 'Businezexcellence StartX LLP' }],
-  publisher: 'Businezexcellence StartX LLP',
+  authors: [{ name: 'BusinezExcellence StartX LLP' }],
+  publisher: 'BusinezExcellence StartX LLP',
   title: {
     default: shareTitle,
     template: '%s · Raisedesk',
@@ -51,7 +51,7 @@ const orgJsonLd = {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
       name: 'Raisedesk',
-      legalName: 'Businezexcellence StartX LLP',
+      legalName: 'BusinezExcellence StartX LLP',
       url: siteUrl,
       logo: `${siteUrl}/icon-512.png`,
       email: grievanceOfficer.email,

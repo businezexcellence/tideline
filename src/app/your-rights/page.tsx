@@ -56,7 +56,7 @@ export default function YourRightsPage() {
               <h2>Talk to a real person.</h2>
               <p>
                 Our Grievance Officer handles every question and complaint about how Raisedesk, a product of
-                Businezexcellence StartX LLP, processes personal data. Write with the subject “Data privacy grievance”.
+                BusinezExcellence StartX LLP, processes personal data. Write with the subject “Data privacy grievance”.
               </p>
             </div>
             <GrievanceCard />

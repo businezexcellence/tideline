@@ -11,7 +11,7 @@ export const event = {
   id: 'pitch-tank-2027',
   enabled: true,
   name: 'Pitch Tank',
-  hostedBy: 'Curated & hosted by Raisedesk, a Businezexcellence StartX LLP initiative',
+  hostedBy: 'Curated & hosted by Raisedesk, a BusinezExcellence StartX LLP initiative',
   dateLabel: '9 January 2027',
   shortDate: 'Sat, 9 Jan 2027',
   city: 'Noida',
@@ -29,9 +29,9 @@ export const event = {
     { role: 'Gifting Partner', name: 'Saveit', logo: '/images/partners/saveit.svg', chip: true },
   ],
   roles: ['Founder', 'Investor'] as const,
-  /** Brand shown at the top of the form. Put the Businezexcellence logo file in public/images/partners/
+  /** Brand shown at the top of the form. Put the BusinezExcellence logo file in public/images/partners/
    *  and set its path in `logo` (PNG with transparent background or SVG). Until then the name is shown as text. */
-  organiser: { name: 'Businezexcellence StartX LLP', logo: '' as string },
+  organiser: { name: 'BusinezExcellence StartX LLP', logo: '' as string },
 } as const;
 
 export const eventEnabled: boolean = event.enabled && process.env.NEXT_PUBLIC_EVENT_BAR !== 'off';

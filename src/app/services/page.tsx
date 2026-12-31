@@ -8,7 +8,7 @@ import s from '../deal-support/deal.module.css';
 export const metadata: Metadata = {
   title: 'Services for startups and growing businesses',
   description:
-    'Investment, compliance and growth services from Businezexcellence StartX LLP: fundraising, grants, CSR funding, ROC and FEMA filings, automation and marketing.',
+    'Investment, compliance and growth services from BusinezExcellence StartX LLP: fundraising, grants, CSR funding, ROC and FEMA filings, automation and marketing.',
   alternates: { canonical: '/services' },
 };
 
@@ -62,7 +62,7 @@ export default function ServicesPage() {
     <main>
       <PageHero
         crumb="Services"
-        eyebrow="Businezexcellence StartX LLP"
+        eyebrow="BusinezExcellence StartX LLP"
         title="Services for every *stage.*"
         text="Raisedesk is one part of what we do. Our team also helps startups and growing businesses with investment, compliance and growth."
         primary={{ label: 'Talk to our team', href: '/contact?topic=Investment%20services' }}
@@ -99,7 +99,7 @@ export default function ServicesPage() {
             </article>
           ))}
           <p className={s.note}>
-            Every service is provided by Businezexcellence StartX LLP under a written engagement that sets out the scope and fees. We do not give
+            Every service is provided by BusinezExcellence StartX LLP under a written engagement that sets out the scope and fees. We do not give
             investment advice. See our <Link href="/terms">Terms of use</Link>.
           </p>
         </div>

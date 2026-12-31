@@ -7,7 +7,7 @@ export type NavGroup = { label: string; items: NavLink[] };
 
 export const brand = {
   name: 'Raisedesk',
-  company: 'Businezexcellence StartX LLP',
+  company: 'BusinezExcellence StartX LLP',
 };
 
 export const navGroups: NavGroup[] = [
@@ -204,11 +204,11 @@ export const audience = {
   },
 };
 
-// Services by the Businezexcellence team once an investor is interested.
+// Services by the BusinezExcellence team once an investor is interested.
 export const dealSupport = {
-  eyebrow: 'Businezexcellence makes founders’ life easy',
+  eyebrow: 'BusinezExcellence makes founders’ life easy',
   title: 'We handle the *deal* *work.* You keep *building.*',
-  text: 'Raisedesk is backed by the company secretarial and transaction team at Businezexcellence StartX LLP. When an investor says yes, we stay with you through the conversations, the paperwork and the closing.',
+  text: 'Raisedesk is backed by the company secretarial and transaction team at BusinezExcellence StartX LLP. When an investor says yes, we stay with you through the conversations, the paperwork and the closing.',
   items: [
     {
       icon: 'handshake',
@@ -235,7 +235,7 @@ export const dealSupport = {
       text: 'With your written authority, we take diligence and coordination calls with investors, their lawyers and auditors, and report back to you after each one.',
     },
   ],
-  note: 'Deal support is provided by Businezexcellence StartX LLP under a separate written engagement that sets out the scope and fees. It is transaction and company secretarial support, not investment advice. Where legal advice is needed, an independent advocate will provide it.',
+  note: 'Deal support is provided by BusinezExcellence StartX LLP under a separate written engagement that sets out the scope and fees. It is transaction and company secretarial support, not investment advice. Where legal advice is needed, an independent advocate will provide it.',
   primary: { label: 'Talk to us about your round', href: '/contact?topic=Deal%20support' },
   secondary: { label: 'How deal support works', href: '/deal-support' },
 } as const;
@@ -266,7 +266,7 @@ export const faq = {
   items: [
     { q: 'How do you decide which investors fit me?', a: 'Each investor is scored on five factors with fixed weights: stage (30%), sector (25%), cheque size (20%), geography (15%) and ESG or impact fit (10%), based on the investor’s stated thesis. You see the score and the reasons behind it, and you can try the same scoring in our free Investor fit score tool.' },
     { q: 'How quickly will I see my first matches?', a: 'Raisedesk is in early access. Our team reviews every profile personally and emails you a ranked shortlist with the reasons behind each match. We will tell you when to expect it after you apply.' },
-    { q: 'Can you help after an investor says yes?', a: 'Yes. The Businezexcellence StartX LLP team can support the whole transaction: investor discussions, reviewing the term sheet and shareholders’ agreement, taking coordination calls on your behalf, and the filings needed to close. This is a separate engagement with its own scope and fees.' },
+    { q: 'Can you help after an investor says yes?', a: 'Yes. The BusinezExcellence StartX LLP team can support the whole transaction: investor discussions, reviewing the term sheet and shareholders’ agreement, taking coordination calls on your behalf, and the filings needed to close. This is a separate engagement with its own scope and fees.' },
     { q: 'What does it cost?', a: 'Matching and introductions are free during early access. Deal support (transaction work, SHA review, investor calls) is quoted separately before you engage us, and nobody is charged without agreeing to it first.' },
     { q: 'Are introductions really warm?', a: 'Yes. You approve your summary before any investor sees it, and the investor opts in before we introduce you, so every introduction starts with mutual interest rather than a cold email.' },
     { q: 'Who sees my information?', a: 'Only the Raisedesk team, to prepare your matches. Investors see your details only after you approve an introduction. You can ask us to correct or delete your data, or withdraw consent, at any time on the Your data rights page.' },

@@ -113,7 +113,7 @@ export const foundersPage = {
     ] satisfies GridItem[],
   },
   faq: [
-    { q: 'Can someone handle investor calls and the SHA for me?', a: 'Yes. Our deal support team at Businezexcellence StartX LLP can join or take investor calls on your behalf, review the term sheet and shareholders’ agreement clause by clause, and run the transaction through to closing and filings. It is a separate engagement, quoted before you start.' },
+    { q: 'Can someone handle investor calls and the SHA for me?', a: 'Yes. Our deal support team at BusinezExcellence StartX LLP can join or take investor calls on your behalf, review the term sheet and shareholders’ agreement clause by clause, and run the transaction through to closing and filings. It is a separate engagement, quoted before you start.' },
     { q: 'Do I need a pitch deck to start?', a: 'No. The guided profile is enough to generate your first matches. You can add a deck any time.' },
     { q: 'Which stages do you support?', a: 'Pre-seed, seed and Series A rounds across most sectors.' },
     { q: 'Can investors see my profile without permission?', a: 'No. We show an investor your summary only after you approve it. Full details and documents are shared only after you accept the introduction.' },
@@ -190,7 +190,7 @@ export const aboutPage = {
     crumb: 'About',
     eyebrow: 'About Raisedesk',
     title: 'We help capital find its *direction.*',
-    text: 'Raisedesk is built by Businezexcellence StartX LLP so great companies don’t stall for want of the right investor — and great investors don’t miss them.',
+    text: 'Raisedesk is built by BusinezExcellence StartX LLP so great companies don’t stall for want of the right investor — and great investors don’t miss them.',
   },
   mission:
     'Fundraising is still built on who you know. We think it should be built on *fit* — on whether a founder and an investor truly belong in the same round. Raisedesk makes that fit *visible*, *explainable* and *fast.*',
@@ -205,17 +205,17 @@ export const aboutPage = {
     ] satisfies GridItem[],
   },
   numbers: [
-    { value: 2021, label: 'Businezexcellence StartX LLP founded' },
+    { value: 2021, label: 'BusinezExcellence StartX LLP founded' },
     { value: 5, label: 'Fit factors behind every match score' },
     { value: 22, label: 'Indian languages for our privacy notice' },
   ] satisfies NumberItem[],
   team: [
     {
       name: 'Shilpi Kulshrestha',
-      role: 'Founder Partner, Businezexcellence StartX LLP',
+      role: 'Founder Partner, BusinezExcellence StartX LLP',
       image: '/images/team/shilpi-kulshrestha.webp',
       credentials: 'Company Secretary (ICSI) · LLB, University of Delhi · M.Com',
-      bio: 'Corporate lawyer and Company Secretary with over a decade of experience in company law, data protection and regulatory compliance. Before founding Businezexcellence StartX LLP in 2021 she was Senior Manager – Legal and Company Secretary at VWO, and Legal Counsel and Company Secretary (India) at Thales Digital Identity and Security. She mentors early-stage founders with the Stanford Seed Spark programme and the WEneurs Forum.',
+      bio: 'Corporate lawyer and Company Secretary with over a decade of experience in company law, data protection and regulatory compliance. Before founding BusinezExcellence StartX LLP in 2021 she was Senior Manager – Legal and Company Secretary at VWO, and Legal Counsel and Company Secretary (India) at Thales Digital Identity and Security. She mentors early-stage founders with the Stanford Seed Spark programme and the WEneurs Forum.',
       linkedin: 'https://www.linkedin.com/in/shilpikulshrestha/',
       articles: { label: 'Her DPDP Act articles', href: 'https://dpdpa.businezexcellence.com/authors/shilpi-kulshrestha' },
     },
@@ -233,7 +233,7 @@ export const contactPage = {
   channels: [
     { icon: 'mail', label: 'Email', value: 'shilpi.kulshrestha@businezexcellence.com', href: 'mailto:shilpi.kulshrestha@businezexcellence.com' },
     { icon: 'phone', label: 'Phone', value: '+91 88001 38008', href: 'tel:+918800138008' },
-    { icon: 'pin', label: 'Office', value: 'Businezexcellence StartX LLP, Anthurium Office Space, Sector 73, Noida, Uttar Pradesh 201307', href: 'https://www.google.com/maps/search/?api=1&query=Anthurium+Office+Space+Sector+73+Noida' },
+    { icon: 'pin', label: 'Office', value: 'BusinezExcellence StartX LLP, Anthurium Office Space, Sector 73, Noida, Uttar Pradesh 201307', href: 'https://www.google.com/maps/search/?api=1&query=Anthurium+Office+Space+Sector+73+Noida' },
   ],
   topics: ['I’m a founder', 'I’m an investor', 'Deal support', 'Investment services', 'Compliance services', 'Growth services', 'Partnerships', 'Something else'],
 };

@@ -16,7 +16,7 @@ export default function ToolShell({ tool, children }: { tool: ToolInfo; children
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-    publisher: { '@type': 'Organization', name: 'Businezexcellence StartX LLP' },
+    publisher: { '@type': 'Organization', name: 'BusinezExcellence StartX LLP' },
   };
   return (
     <main>

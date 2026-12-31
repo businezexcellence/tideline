@@ -8,7 +8,7 @@ export const NOTICE_VERSION = '1.1';
 export const NOTICE_EFFECTIVE = '30 December 2026';
 
 export const fiduciary = {
-  name: 'Businezexcellence StartX LLP',
+  name: 'BusinezExcellence StartX LLP',
   address: 'Anthurium Office Space, Sector 73, Noida, Uttar Pradesh 201307, India',
   product: 'Raisedesk',
   website: 'https://raisedesk.in',
@@ -109,7 +109,7 @@ export const purposes: Purpose[] = [
   {
     id: 'dealsupport',
     title: 'Deal support (only if you engage us)',
-    where: 'Separate engagement with Businezexcellence StartX LLP',
+    where: 'Separate engagement with BusinezExcellence StartX LLP',
     data: [
       'Your name, contact details and role',
       'Company documents you share: term sheet, shareholders’ agreement, cap table, financials',
@@ -119,7 +119,7 @@ export const purposes: Purpose[] = [
       'To provide the transaction support, investor discussions, agreement review and calls you engage us for, and to complete the related company law filings.',
     basis: 'Your consent, given in the engagement letter (Section 6), and our legal duties for statutory filings',
     retention: 'For the engagement and then as long as company law and professional record-keeping rules require, after which it is deleted.',
-    consent: 'use the information and documents I share to provide the deal support I have engaged Businezexcellence StartX LLP for.',
+    consent: 'use the information and documents I share to provide the deal support I have engaged BusinezExcellence StartX LLP for.',
   },
   {
     id: 'security',

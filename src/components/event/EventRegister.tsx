@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { event } from '@/lib/event';
+import OrgLogo from '@/components/brand/OrgLogo';
 import Logo from '@/components/ui/Logo';
 import ConsentFields, { consentError, emptyConsent } from '@/components/privacy/ConsentFields';
 import Honeypot from '@/components/forms/Honeypot';
@@ -172,27 +173,14 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
         <div className={s.head}>
           <div className={s.brands}>
             <span className={s.rdLogo}>
-              <Logo size={30} id="rd-event" />
+              <Logo size={36} id="rd-event" />
             </span>
             <span className={s.brandX} aria-hidden="true" />
             {event.organiser.logo ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={event.organiser.logo} alt={event.organiser.name} className={s.brandLogo} height={30} />
             ) : (
-              <span className={s.org}>
-                <svg className={s.orgIcon} viewBox="0 0 64 64" aria-hidden="true">
-                  <rect width="64" height="64" rx="10" fill="#0B6B5D" />
-                  <path d="M15 13v36h36" fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M22 41l8.5-9 7 6.5L48 26" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M40 22.5h10.5V33z" fill="#fff" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
-                </svg>
-                <span className={s.orgName}>
-                <span>
-                  Businez<b>excellence</b>
-                </span>
-                <small>StartX LLP</small>
-                </span>
-              </span>
+              <OrgLogo size="md" />
             )}
           </div>
           <span className={s.kicker}>

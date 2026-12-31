@@ -161,7 +161,7 @@ export async function deliver(opts: {
   if (opts.ack && ackAllowed(opts.ack.to)) {
     const sign = [
       '',
-      '— Raisedesk, a product of Businezexcellence StartX LLP',
+      '— Raisedesk, a product of BusinezExcellence StartX LLP',
       `Questions about your data? ${grievanceOfficer.name}, Grievance Officer: ${grievanceOfficer.email}`,
       'Your data rights: https://raisedesk.in/your-rights',
     ];

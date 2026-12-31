@@ -10,7 +10,7 @@ import styles from './DealSupport.module.css';
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/** "Businezexcellence makes founders' life easy": transaction, investor talks, SHA review, calls on the founder's behalf. */
+/** "BusinezExcellence makes founders' life easy": transaction, investor talks, SHA review, calls on the founder's behalf. */
 export default function DealSupport() {
   return (
     <section data-section="deal-support" id="deal-support" className={`section-pad ${styles.section}`}>
