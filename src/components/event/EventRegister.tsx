@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -133,8 +134,13 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
         <div key={p.name} className={s.partner}>
           <span className={s.partnerRole}>{p.role}</span>
           {'logo' in p && p.logo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.logo} alt={p.name} className={s.partnerLogo} width={120} height={33} />
+            'chip' in p && p.chip ? (
+              <span className={s.partnerChip}>
+                <img src={p.logo} alt={p.name} width={127} height={36} />
+              </span>
+            ) : (
+              <img src={p.logo} alt={p.name} className={s.partnerLogo} width={120} height={33} />
+            )
           ) : (
             <span className={s.partnerFirm}>
               {'mark' in p && p.mark && (

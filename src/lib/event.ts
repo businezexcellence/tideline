@@ -26,8 +26,7 @@ export const event = {
   partners: [
     { role: 'Event & Media Partner', name: 'XkluciB', logo: '/images/partners/xklucib.webp' },
     { role: 'Knowledge Partner', name: 'Shrivastav & Associates', detail: 'Chartered Accountants', mark: '/images/partners/ca-india.svg' },
-    /* Gifting partner: add their logo file to public/images/partners/ and set `logo` to show it instead of the name. */
-    { role: 'Gifting Partner', name: 'Saveit', detail: 'saveit.in' },
+    { role: 'Gifting Partner', name: 'Saveit', logo: '/images/partners/saveit.svg', chip: true },
   ],
   roles: ['Founder', 'Investor'] as const,
   /** Brand shown at the top of the form. Put the Businezexcellence logo file in public/images/partners/
