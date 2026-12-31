@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { hero } from '@/lib/site';
-import { ArrowRight, BarsIcon, PlayCircle } from '@/components/ui/Icons';
+import { ArrowDownCircle, ArrowRight, BarsIcon } from '@/components/ui/Icons';
 import CountUp from '@/components/ui/CountUp';
 import StatsStrip from './StatsStrip';
 import styles from './Hero.module.css';
@@ -99,6 +99,7 @@ export default function Hero() {
               <div className={styles.fitHead}>
                 <BarsIcon />
                 <span>Investor fit</span>
+                <span className={styles.fitSample}>Sample</span>
               </div>
               <div className={styles.fitValue}>
                 <CountUp to={hero.investorFit} delay={1.2} suffix="%" />
@@ -157,7 +158,7 @@ export default function Hero() {
               {hero.primaryCta.label} <ArrowRight size={20} className="arrow" />
             </a>
             <a href={hero.secondaryCta.href} className={`btn btn-ghost ${styles.ctaGhost}`}>
-              <PlayCircle /> {hero.secondaryCta.label}
+              <ArrowDownCircle /> {hero.secondaryCta.label}
             </a>
           </motion.div>
         </motion.div>

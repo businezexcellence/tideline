@@ -2,16 +2,16 @@
 
 const isDev = process.env.NODE_ENV !== 'production';
 
-// Content Security Policy: only our own scripts, plus Google Fonts (loaded after consent)
-// and Vercel's preview toolbar. Blocks injected third-party scripts, framing and plugins.
+// Content Security Policy: only our own scripts, styles and fonts (fonts are self-hosted).
+// Blocks injected third-party scripts, framing and plugins.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://vercel.live`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com data:",
-  "img-src 'self' data: blob: https://vercel.live https://vercel.com",
-  `connect-src 'self' https://vercel.live wss://ws-us3.pusher.com${isDev ? ' ws:' : ''}`,
-  'frame-src https://vercel.live',
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' data: blob:",
+  `connect-src 'self'${isDev ? ' ws:' : ''}`,
+  "frame-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self' mailto:",
   "base-uri 'self'",

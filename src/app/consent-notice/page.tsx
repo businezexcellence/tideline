@@ -6,7 +6,7 @@ import { dpdp, dpdpSection } from '@/lib/dpdpa';
 export const metadata: Metadata = {
   title: 'Consent notice',
   description:
-    'Raisedesk’s consent notice under the DPDP Act, 2023: what personal data we ask for and why, how to withdraw consent and complain. In English and all 22 Eighth Schedule languages.',
+    'Raisedesk’s DPDP Act consent notice: what data we ask for and why, and how to withdraw consent or complain. In English and 22 Indian languages.',
   alternates: { canonical: '/consent-notice' },
 };
 

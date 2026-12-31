@@ -220,3 +220,15 @@
     font-size: 17px;
   }
 }
+
+.fitSample {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+  border: 1px solid color-mix(in srgb, var(--mint) 45%, transparent);
+}

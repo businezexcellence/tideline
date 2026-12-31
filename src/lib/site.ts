@@ -23,9 +23,10 @@ export const navGroups: NavGroup[] = [
     label: 'For Founders',
     items: [
       { label: 'Overview', href: '/founders' },
-      { label: 'Pitch room', href: '/founders#pitch-room' },
-      { label: 'Data room', href: '/founders#data-room' },
+      { label: 'Pitch room (coming soon)', href: '/founders#pitch-room' },
+      { label: 'Data room (coming soon)', href: '/founders#data-room' },
       { label: 'Deal support', href: '/deal-support' },
+      { label: 'All services', href: '/services' },
       { label: 'Free tools', href: '/tools' },
     ],
   },
@@ -64,6 +65,7 @@ export const footerGroups: NavGroup[] = [
     items: [
       { label: 'For founders', href: '/founders' },
       { label: 'Deal support', href: '/deal-support' },
+      { label: 'All services', href: '/services' },
       { label: 'Free tools', href: '/tools' },
       { label: 'For investors', href: '/investors' },
       { label: 'Get matched', href: '/get-matched' },
@@ -137,7 +139,7 @@ export const marqueeRows = [
   {
     direction: 'left',
     variant: 'solid',
-    items: ['AI matching', 'Warm introductions', 'Pitch rooms', 'Data rooms', 'Due diligence'],
+    items: ['AI matching', 'Warm introductions', 'Pitch rooms (soon)', 'Data rooms (soon)', 'Due diligence'],
   },
   {
     direction: 'right',
@@ -160,7 +162,7 @@ export const aiMatching = {
   points: [
     'Thesis-level matching, not keyword filters',
     'ESG and impact goals weighted into every score',
-    'Scores refresh automatically as your metrics grow',
+    'Five factors with fixed weights: stage 30%, sector 25%, cheque size 20%, geography 15%, ESG 10%',
     'Warm, double opt-in introductions — never cold emails',
   ],
   cta: { label: 'See your matches', href: '/get-matched' },
@@ -189,14 +191,14 @@ export const audience = {
   founders: {
     tag: 'For founders',
     title: 'Spend your weeks building, *not* *chasing.*',
-    text: 'One profile replaces a hundred cold emails. Get a ranked shortlist, warm intros and a pitch room that tells you what landed.',
+    text: 'One profile replaces a hundred cold emails. Get a ranked shortlist and warm intros. A pitch room is coming to early-access members.',
     points: ['A ranked, explainable investor shortlist', 'Warm, double opt-in introductions', 'Reviewed by people, not just software'],
     cta: { label: 'Start as a founder', href: '/founders' },
   },
   investors: {
     tag: 'For investors',
     title: 'Deal flow that already *fits* *your* *thesis.*',
-    text: 'Pre-screened startups scored against your stage, sector and ticket size — with diligence-ready data rooms from day one.',
+    text: 'Pre-screened startups scored against your stage, sector and ticket size, with a structured profile for every company. Data rooms are coming to early-access members.',
     points: ['Thesis-matched startups, not noise', 'Structured, comparable company profiles', 'Diligence tracking in one place'],
     cta: { label: 'Join as an investor', href: '/investors' },
   },
@@ -243,8 +245,8 @@ export const toolkit = {
   title: 'Everything the raise needs, *nothing* *it* *doesn’t.*',
   text: 'Start with our free tools today. The full workspace versions roll out to early-access members first.',
   items: [
-    { icon: 'video', href: '/tools/pitch-deck-checklist', title: 'Virtual pitch room', text: 'Interactive slides, live Q&A and page-by-page engagement analytics after every session.', tone: 'dark' },
-    { icon: 'lock', href: '/tools/data-room-checklist', title: 'Secure data room', text: 'Permissioned documents with watermarking, access logs and a real-time diligence checklist.', tone: 'light' },
+    { icon: 'video', href: '/tools/pitch-deck-checklist', title: 'Pitch deck checklist', text: 'Check your deck slide by slide against what investors look for. A live pitch room is coming soon.', tone: 'dark' },
+    { icon: 'lock', href: '/tools/data-room-checklist', title: 'Data room checklist', text: 'Every document investors ask for in diligence, in one list. A secure data room is coming soon.', tone: 'light' },
     { icon: 'drop', href: '/tools/runway-calculator', title: 'Burn-rate analyzer', text: 'Runway, unit economics and the exact month you need the round to close.', tone: 'teal' },
     { icon: 'leaf', href: '/tools/esg-tracker', title: 'Impact & ESG tracker', text: 'Report the sustainability metrics investors increasingly ask for.', tone: 'dark' },
   ],
@@ -262,7 +264,7 @@ export const faq = {
   eyebrow: 'Questions',
   title: 'Before you *dive* *in.*',
   items: [
-    { q: 'How does the AI decide which investors fit me?', a: 'It compares your profile — stage, sector, traction, round size, geography and impact goals — against each investor’s stated thesis and past deals, then shows the score and the reasons behind it.' },
+    { q: 'How does the AI decide which investors fit me?', a: 'Each investor is scored on five factors with fixed weights: stage (30%), sector (25%), cheque size (20%), geography (15%) and ESG or impact fit (10%), based on the investor’s stated thesis. You see the score and the reasons behind it, and you can try the same scoring in our free Investor fit score tool.' },
     { q: 'How quickly will I see my first matches?', a: 'Raisedesk is in early access. Our team reviews every profile personally and emails you a ranked shortlist with the reasons behind each match. We will tell you when to expect it after you apply.' },
     { q: 'Can you help after an investor says yes?', a: 'Yes. The Businezexcellence StartX LLP team can support the whole transaction: investor discussions, reviewing the term sheet and shareholders’ agreement, taking coordination calls on your behalf, and the filings needed to close. This is a separate engagement with its own scope and fees.' },
     { q: 'What does it cost?', a: 'Matching and introductions are free during early access. Deal support (transaction work, SHA review, investor calls) is quoted separately before you engage us, and nobody is charged without agreeing to it first.' },

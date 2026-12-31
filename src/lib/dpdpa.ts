@@ -59,7 +59,7 @@ export type DpdpLink = { label: string; href: string; note: string };
 export const dpdpSets: Record<'founders' | 'investors' | 'deals' | 'tools' | 'insights' | 'home', { title: string; text: string; links: DpdpLink[] }> = {
   home: {
     title: 'Investors now check data protection in diligence',
-    text: 'If your startup handles customer or user data, India’s DPDP Act applies to you. Our sister site explains what to put in place before a round, in plain language.',
+    text: 'If your startup handles customer or user data, India’s DPDP Act applies to you, and its main duties start on 13 May 2027. Our sister site explains what to put in place before a round, in plain language.',
     links: [
       { label: 'DPDP compliance for startups and SMEs', href: dpdp.startups, note: 'What applies to an early-stage company' },
       { label: 'Free DPDP readiness scorecard', href: dpdp.scorecard, note: 'Get a score and next steps' },
@@ -81,7 +81,7 @@ export const dpdpSets: Record<'founders' | 'investors' | 'deals' | 'tools' | 'in
   },
   investors: {
     title: 'Data protection risk in your portfolio',
-    text: 'Penalties under the DPDP Act can reach ₹250 crore per breach, and boards can be asked what they did to prevent one. Background reading for diligence and board seats.',
+    text: 'From 13 May 2027, penalties under the DPDP Act can reach ₹250 crore, and boards can be asked what they did to prevent a breach. Background reading for diligence and board seats.',
     links: [
       { label: 'Director liability under the DPDP Act', href: dpdp.directorLiability, note: 'What nominee directors should know' },
       { label: 'Penalties under the DPDP Act', href: dpdp.penalties, note: 'The schedule of fines' },

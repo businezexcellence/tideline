@@ -138,7 +138,6 @@ export const purposes: Purpose[] = [
 export const processors = [
   { name: 'Vercel Inc.', role: 'Website hosting and server logs', location: 'Global (incl. USA)' },
   { name: 'Google LLC (Google Workspace)', role: 'Our business email: receives the forms you submit on this site (contact, early access, newsletter, event registration, data requests) and stores event registrations in a Google Sheet and the emails you send us, and sends our replies and confirmations', location: 'Global (incl. USA)' },
-  { name: 'Google LLC (Google Fonts)', role: 'Delivers the typefaces used on this site, only if you allow it in Privacy choices; receives your IP address and browser details', location: 'Global (incl. USA)' },
 ] as const;
 
 export const rights = [

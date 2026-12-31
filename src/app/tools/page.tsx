@@ -10,7 +10,7 @@ import s from '@/components/tools/tools.module.css';
 export const metadata: Metadata = {
   title: 'Free fundraising tools',
   description:
-    'Free tools for founders and investors: runway calculator, unit economics, dilution and cap table, investor fit score, pitch deck and data room checklists, ESG tracker and investor update generator.',
+    'Free fundraising tools: runway, unit economics, dilution and cap table, investor fit score, pitch deck and data room checklists, ESG tracker and more.',
   alternates: { canonical: '/tools' },
 };
 

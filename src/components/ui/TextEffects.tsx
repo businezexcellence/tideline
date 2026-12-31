@@ -92,7 +92,7 @@ export function ScrollHighlight({ text, className, accentClassName }: {
             {raw.replace(/\*/g, '')}
           </Word>
         );
-      })}
+      }).flatMap((w, i) => (i < words.length - 1 ? [w, ' '] : [w]))}
     </p>
   );
 }
@@ -106,7 +106,7 @@ function Word({ children, progress, range, className }: {
   const opacity = useTransform(progress, range, [0.14, 1]);
   const y = useTransform(progress, range, [8, 0]);
   return (
-    <span style={{ display: 'inline-block', marginRight: '0.26em' }}>
+    <span style={{ display: 'inline-block' }}>
       <motion.span className={className} style={{ display: 'inline-block', opacity, y }}>
         {children}
       </motion.span>

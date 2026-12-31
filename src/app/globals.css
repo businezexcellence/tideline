@@ -47,10 +47,10 @@
   --coral: var(--accent);
   --line: color-mix(in srgb, var(--ink-2) 9%, transparent);
 
-  /* Type (loaded in layout.tsx from Google Fonts) */
-  --f-display: 'DM Serif Display', Georgia, serif;
-  --f-elegant: 'Cormorant Garamond', Georgia, serif;
-  --f-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Type (self-hosted by next/font, see src/lib/fonts.ts) */
+  --f-display: var(--font-display), Georgia, serif;
+  --f-elegant: var(--font-elegant), Georgia, serif;
+  --f-sans: var(--font-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Layout */
   --gutter: clamp(20px, 4.4vw, 72px);
@@ -132,12 +132,13 @@ img {
   transform: translateX(4px);
 }
 .btn-primary {
-  background: var(--teal);
-  color: #f6fbf8;
+  /* #1D7A67 with white text = 5.2:1 contrast (WCAG AA) */
+  background: #1d7a67;
+  color: #ffffff;
   box-shadow: 0 12px 26px -16px rgba(3, 82, 77, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 .btn-primary:hover {
-  background: var(--teal-dark);
+  background: #176b5a;
   box-shadow: 0 20px 36px -16px rgba(3, 82, 77, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 .btn-ghost {
@@ -214,6 +215,12 @@ html.lenis body {
   background: linear-gradient(160deg, var(--teal) 0%, var(--deep) 100%);
   transform-origin: top;
   animation: tl-curtain 1s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both;
+}
+:root[data-curtain-seen] .page-curtain {
+  display: none;
+}
+:root[data-curtain-seen] .page-enter {
+  animation-delay: 0s;
 }
 .page-curtain-mark {
   font-family: var(--f-elegant);

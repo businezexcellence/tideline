@@ -9,7 +9,7 @@ import WaterRipple from '@/components/effects/WaterRipple';
 import DesignerCursor from '@/components/effects/DesignerCursor';
 import { effects } from '@/lib/site';
 import ConsentBanner from '@/components/privacy/ConsentBanner';
-import { consentBootScript } from '@/lib/consent';
+import { fontVariables } from '@/lib/fonts';
 import { grievanceOfficer } from '@/lib/privacy';
 import './globals.css';
 
@@ -81,10 +81,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" style={{ colorScheme: 'dark' }}>
+    <html lang="en" className={fontVariables} style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <head>
-        {/* Google Fonts load only after the visitor allows them (see Privacy choices). */}
-        <script dangerouslySetInnerHTML={{ __html: consentBootScript }} />
+        {/* Brand curtain: once per visit, and never on the forms (/get-matched, /contact). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var p=location.pathname;if(sessionStorage.getItem('rd-curtain')||/^\\/(get-matched|contact)/.test(p)){document.documentElement.setAttribute('data-curtain-seen','')}sessionStorage.setItem('rd-curtain','1')}catch(e){}",
+          }}
+        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(orgJsonLd) }} />
       </head>
       <body>

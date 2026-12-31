@@ -10,6 +10,7 @@ const routes: { path: string; priority: number; changeFrequency: 'weekly' | 'mon
   { path: '/investors', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/get-matched', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/deal-support', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/services', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/tools', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/insights', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },

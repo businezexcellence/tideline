@@ -79,6 +79,6 @@ export const impactMetrics: Article = {
     { type: 'tip', title: 'Keep it honest', text: 'Report the method behind every number and avoid claims you cannot support. Overstated environmental or social claims can damage trust with investors and customers, and may breach advertising rules.' },
     { type: 'h2', text: 'Make it a habit' },
     { type: 'p', text: 'Put these metrics in the same monthly update you send investors. A small table that changes over time shows discipline, and it means that when an impact investor asks, you already have the answer.' },
-    { type: 'tip', title: 'How Raisedesk helps', text: 'Raisedesk weighs impact and ESG preferences in every match, and an ESG tracker for founders is rolling out to early-access members.' },
+    { type: 'tip', title: 'How Raisedesk helps', text: 'Raisedesk weighs impact and ESG preferences in every match, and our free ESG tracker at raisedesk.in/tools/esg-tracker helps founders keep these numbers in one place.' },
   ],
 };

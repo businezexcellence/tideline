@@ -142,8 +142,14 @@ export default function Footer() {
           ))}
         </motion.div>
 
+        <p className={styles.disclaimer}>
+          Raisedesk makes one-to-one introductions between founders and investors. We are not registered with SEBI, we do not give
+          investment advice, and nothing on this website is an offer to buy or sell securities. See our{' '}
+          <Link href="/terms">Terms of use</Link>.
+        </p>
+
         <div className={styles.bottom}>
-          <span>© {new Date().getFullYear()} {brand.name} — a product of {brand.company}. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {brand.name}, a product of {brand.company}. All rights reserved.</span>
           <div className={styles.social}>
             <a href="https://www.linkedin.com/company/businezexcellence-com/" target="_blank" rel="noreferrer" aria-label="Businezexcellence on LinkedIn">
               <Icon name="linkedin" size={18} />

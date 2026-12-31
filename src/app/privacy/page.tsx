@@ -8,7 +8,7 @@ import { NOTICE_EFFECTIVE, board, fiduciary, grievanceOfficer as g } from '@/lib
 export const metadata: Metadata = {
   title: 'Privacy policy',
   description:
-    'How Raisedesk, a product of Businezexcellence StartX LLP, collects, uses, keeps and protects personal data under India’s Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025.',
+    'How Raisedesk (Businezexcellence StartX LLP) collects, uses, keeps and protects personal data under India’s DPDP Act, 2023 and DPDP Rules, 2025.',
   alternates: { canonical: '/privacy' },
 };
 
@@ -72,10 +72,10 @@ const sections: LegalSection[] = [
     title: 'Cookies, storage and Privacy choices',
     bullets: [
       'We use no advertising cookies, analytics trackers or tracking pixels, and we do not build profiles of visitors.',
-      'On your first visit a Privacy choices panel asks, purpose by purpose, before anything optional loads. Reject is as easy as Accept.',
+      'This website loads nothing optional: no analytics, advertising or social media trackers. The “Privacy choices” link in the footer explains what is stored.',
       'Strictly necessary (always on): hosting, security logs, and remembering your choice. Your choice is saved only in your own browser (local storage, key “rd-consent”) with a receipt number, the date and the notice version. We set no cookies.',
-      'Fonts from Google (optional): our typefaces load from Google Fonts only if you say yes. If you say no, the site uses your device’s own fonts and nothing is sent to Google.',
-      'You can change or withdraw your choice at any time with the “Privacy choices” button at the bottom of every page. Withdrawing takes effect immediately.',
+      'Fonts: our typefaces are hosted on our own website, so loading a page sends nothing to Google or any other font provider.',
+      'If we ever add an optional feature, we will ask for your consent first, and you will be able to withdraw it from the same “Privacy choices” link.',
       'Our free tools (checklists and calculators) save your progress only in your own browser’s local storage. Nothing you type into a tool is sent to us, and you can clear it with the tool’s Reset button or your browser settings.',
       'If we ever add analytics or any other optional tool, it will appear in Privacy choices and stay off until you allow it.',
     ],
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
       crumb="Privacy policy"
       title="Privacy *policy.*"
       updated={NOTICE_EFFECTIVE}
-      intro="How Raisedesk collects, uses, keeps and protects your personal data, and how to use your rights under India’s Digital Personal Data Protection Act, 2023."
+      intro="How Raisedesk collects, uses, keeps and protects your personal data, and how to use your rights under India’s Digital Personal Data Protection Act, 2023. The main duties under the Act and the DPDP Rules, 2025 apply from 13 May 2027; we already follow them as good practice."
       sections={sections}
       note={null}
     />

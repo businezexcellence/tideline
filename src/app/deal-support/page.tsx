@@ -11,7 +11,7 @@ import s from './deal.module.css';
 export const metadata: Metadata = {
   title: 'Deal support for founders',
   description:
-    'Transaction support, investor discussions, term sheet and shareholders’ agreement review, and investor calls on your behalf — by the corporate law and CS team at Businezexcellence StartX LLP.',
+    'Transaction support, investor discussions, term sheet and SHA review, and investor calls on your behalf, by the team at Businezexcellence StartX LLP.',
   alternates: { canonical: '/deal-support' },
 };
 

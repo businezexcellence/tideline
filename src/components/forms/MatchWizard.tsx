@@ -14,9 +14,10 @@ import styles from './MatchWizard.module.css';
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const STEPS = ['You', 'Company', 'The round', 'Contact'] as const;
-const STAGES = ['Pre-seed', 'Seed', 'Series A', 'Series B+'];
+const STAGES = ['Pre-seed', 'Seed', 'Series A', 'Series B+ (case by case)'];
 const SECTORS = ['Fintech', 'Climate', 'SaaS', 'Healthtech', 'D2C', 'Deeptech & AI', 'Agritech', 'Edtech'];
-const TICKETS = ['Under $250K', '$250K – $1M', '$1M – $5M', '$5M+'];
+// Rupees first, US dollars in brackets for overseas investors (approx. ₹85 = $1).
+const TICKETS = ['Under ₹2 Cr ($250K)', '₹2 – 8 Cr ($250K – 1M)', '₹8 – 40 Cr ($1 – 5M)', '₹40 Cr+ ($5M+)'];
 const REGIONS = ['India', 'South-East Asia', 'Middle East', 'Europe', 'North America'];
 
 type Data = {

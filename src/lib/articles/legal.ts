@@ -97,6 +97,7 @@ export const dpdpForFundraising: Article = {
   tools: ['data-room-checklist', 'esg-tracker'],
   body: [
     { type: 'p', text: 'Not long ago, data protection was a single line in a due diligence questionnaire. That has changed. India’s Digital Personal Data Protection Act, 2023 (DPDP Act) and the DPDP Rules, 2025 set out how any business must collect and use personal data, with penalties that can run into hundreds of crores of rupees for the most serious failures. Investors now want to know that a startup’s growth does not rest on data practices that could become a liability.' },
+    { type: 'tip', title: 'When the duties start', text: 'The DPDP Rules were notified on 13 November 2025. Most duties for businesses, including notice, consent, security safeguards, breach reporting and data principal rights, apply from 13 May 2027. Investors already ask about them, so it pays to be ready early.' },
     { type: 'links', title: 'Background reading on our DPDPA compliance hub', items: [
       { label: 'The DPDP Act, 2023 explained', href: `${D}/provisions` },
       { label: 'DPDP Rules, 2025 and when they apply', href: `${D}/dpdp-rules` },

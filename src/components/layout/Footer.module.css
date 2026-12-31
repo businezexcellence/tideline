@@ -261,3 +261,16 @@
   height: 46px;
   width: auto;
 }
+
+.disclaimer {
+  margin: 36px 0 0;
+  max-width: 900px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--odm);
+}
+.disclaimer a {
+  color: var(--on-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -317,8 +317,9 @@
 }
 
 @media (max-width: 700px) {
-  .chip1 {
-    left: -6px;
+  /* floating badges covered the fit score on phones */
+  .chip {
+    display: none;
   }
   .ghost {
     -webkit-text-stroke-width: 0.7px;

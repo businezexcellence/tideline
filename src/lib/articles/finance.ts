@@ -30,7 +30,7 @@ export const runway: Article = {
       'Look at revenue you can bring forward, such as annual prepayments from customers.',
       'Be honest with your team about the plan and the timeline.',
     ] },
-    { type: 'tip', title: 'How Raisedesk helps', text: 'A burn-rate analyzer that shows runway and the month your round needs to close is one of the founder tools rolling out to Raisedesk early-access members.' },
+    { type: 'tip', title: 'Try it now', text: 'Our free runway calculator at raisedesk.in/tools/runway-calculator shows your runway and the month your round needs to close. It runs in your browser and needs no sign-up.' },
     { type: 'p', text: 'This article is general information, not financial advice. Your numbers and circumstances are unique, so check your plan with your finance adviser.' },
   ],
 };

@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { aiMatching } from '@/lib/site';
@@ -170,8 +172,9 @@ export default function AiMatching() {
               </motion.div>
 
               <div className={styles.cardActions}>
-                <button type="button" className={`btn btn-primary ${styles.smallBtn}`}>Request intro</button>
-                <button type="button" className={`btn btn-ghost ${styles.smallBtn}`}>Save to shortlist</button>
+                <Link href="/get-matched" className={`btn btn-primary ${styles.smallBtn}`}>
+                  Get your own matches
+                </Link>
               </div>
             </div>
           </motion.div>

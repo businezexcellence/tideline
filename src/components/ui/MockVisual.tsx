@@ -113,7 +113,7 @@ function render(kind: MockKind) {
       return (
         <div>
           <div className={styles.kpis}>
-            {[['Runway', '19 mo'], ['Burn', '$62K/mo'], ['MRR growth', '+14%']].map(([k, v]) => (
+            {[['Runway', '19 mo'], ['Burn', '₹52 L/mo'], ['MRR growth', '+14%']].map(([k, v]) => (
               <div key={k} className={styles.kpi}><small>{k}</small><b>{v}</b></div>
             ))}
           </div>
@@ -169,7 +169,7 @@ function render(kind: MockKind) {
           {[
             ['Stage', ['Pre-seed', 'Seed', 'Series A']],
             ['Sectors', ['Climate', 'Fintech', 'SaaS', 'Health']],
-            ['Ticket size', ['$100K–$500K', '$500K–$2M']],
+            ['Ticket size', ['₹80 L – 4 Cr', '₹4 – 16 Cr']],
             ['Geography', ['India', 'SE Asia', 'Middle East']],
           ].map(([label, chips], gi) => (
             <div key={label as string} className={styles.group}>
@@ -222,8 +222,8 @@ function render(kind: MockKind) {
           {[
             ['Company', 'Solaris Grid'],
             ['Stage', 'Seed'],
-            ['Raising', '$1.5M'],
-            ['Monthly revenue', '$48K'],
+            ['Raising', '₹12 Cr ($1.4M)'],
+            ['Monthly revenue', '₹40 L ($48K)'],
           ].map(([k, v], i) => (
             <motion.div
               key={k}

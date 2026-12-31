@@ -19,6 +19,15 @@ export function ChevronDown({ size = 12, className }: P) {
   );
 }
 
+export function ArrowDownCircle({ size = 22, className }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 7.5v8M8.5 12.5 12 16l3.5-3.5" />
+    </svg>
+  );
+}
+
 export function PlayCircle({ size = 22, className }: P) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none"
