@@ -13,6 +13,7 @@ export const event = {
   name: 'Pitch Tank',
   hostedBy: 'Curated & hosted by Raisedesk, a BusinezExcellence StartX LLP initiative',
   dateLabel: '9 January 2027',
+  longDate: 'Saturday, 9 January 2027',
   shortDate: 'Sat, 9 Jan 2027',
   city: 'Noida',
   tagline: 'Founders pitch live to angel investors and funds',

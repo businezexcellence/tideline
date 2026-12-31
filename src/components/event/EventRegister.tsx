@@ -161,6 +161,27 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
     </div>
   );
 
+  const credits = (
+    <div className={s.credits}>
+      {partners}
+      <div className={s.hostedBlock}>
+        <span className={s.hostedLbl}>Curated &amp; hosted by</span>
+        <div className={s.hostedBrands}>
+          <span className={s.rdLogo}>
+            <Logo size={40} id="rd-event" />
+          </span>
+          <span className={s.brandX} aria-hidden="true" />
+          {event.organiser.logo ? (
+            <img src={event.organiser.logo} alt={event.organiser.name} className={s.brandLogo} height={34} />
+          ) : (
+            <OrgLogo size="md" />
+          )}
+        </div>
+        <p className={s.hostedNote}>Raisedesk is a BusinezExcellence StartX LLP initiative</p>
+      </div>
+    </div>
+  );
+
   return createPortal(
     <div className={s.overlay} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={dialogRef} tabIndex={-1} className={s.dialog} role="dialog" aria-modal="true" aria-labelledby="event-title" data-lenis-prevent>
@@ -171,25 +192,14 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
         </button>
 
         <div className={s.head}>
-          <div className={s.brands}>
-            <span className={s.rdLogo}>
-              <Logo size={36} id="rd-event" />
-            </span>
-            <span className={s.brandX} aria-hidden="true" />
-            {event.organiser.logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={event.organiser.logo} alt={event.organiser.name} className={s.brandLogo} height={30} />
-            ) : (
-              <OrgLogo size="md" />
-            )}
-          </div>
           <span className={s.kicker}>
-            <span className={s.live} aria-hidden="true" /> {event.dateLabel} · {event.city}
+            <span className={s.live} aria-hidden="true" /> Live pitch event · {event.city}
           </span>
           <h2 id="event-title" className={s.title}>
             {event.name}
           </h2>
-          <p className={s.hosted}>{event.hostedBy}</p>
+          <p className={s.when}>{event.longDate}</p>
+          <p className={s.tagline}>{event.tagline}</p>
         </div>
 
         {status === 'sent' ? (
@@ -207,7 +217,7 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
             <button type="button" className="btn btn-primary" onClick={onClose}>
               Done
             </button>
-            {partners}
+            {credits}
           </div>
         ) : (
           <form className={s.form} onSubmit={submit} noValidate>
@@ -273,7 +283,7 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
             <button type="submit" className={`btn btn-primary ${s.submit}`} disabled={status === 'sending'}>
               {status === 'sending' ? 'Uploading…' : `Register for ${event.name}`}
             </button>
-            {partners}
+            {credits}
           </form>
         )}
       </div>

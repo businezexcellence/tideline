@@ -39,7 +39,7 @@
 .md { --ico: 44px; --fs: 25px; }
 .lg { --ico: 48px; --fs: 27px; gap: 13px; }
 @media (max-width: 560px) {
-  .md { --ico: 27px; --fs: 14.5px; gap: 7px; }
+  .md { --ico: 30px; --fs: 16px; gap: 8px; }
   .md .name small { letter-spacing: 0.16em; }
   .lg { --ico: 40px; --fs: 22px; }
 }
