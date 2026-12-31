@@ -88,12 +88,12 @@ export const purposes: Purpose[] = [
     id: 'event',
     title: 'Event registration (Pitch Tank and other Raisedesk events)',
     where: 'Event registration form in the top bar',
-    data: ['Full name', 'Designation and organisation', 'Email address and mobile number', 'Whether you attend as a founder or an investor', 'Founders: your pitch deck (PDF, PPT or DOC)'],
+    data: ['Full name and designation', 'Email address and mobile number', 'Whether you attend as a founder or an investor', 'Your pitch deck (PDF, PowerPoint, Word or other document)'],
     purpose:
-      'To register you for the event, send you the venue, timing and entry details, contact you about changes to the event, plan seating, and review founders’ pitch decks to plan pitch slots. Pitch decks are seen only by the Raisedesk team and are not shared with investors, event partners or sponsors without your permission.',
+      'To register you for the event, send you the venue, timing and entry details, contact you about changes to the event, plan seating, and review pitch decks to plan pitch slots. Pitch decks are seen only by the Raisedesk team and are not shared with investors, event partners or sponsors without your permission.',
     basis: 'Your consent (Section 6)',
     consent:
-      'use my name, designation, organisation, email, mobile number and (if I am a founder) my pitch deck to register me for this event, review my pitch, and contact me about it by email, phone or WhatsApp.',
+      'use my name, designation, email, mobile number and pitch deck to register me for this event, review my pitch, and contact me about it by email, phone or WhatsApp.',
     retention: '12 months after the event, unless you ask us to delete it sooner.',
   },
   {

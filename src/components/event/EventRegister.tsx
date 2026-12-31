@@ -15,7 +15,7 @@ type Role = (typeof event.roles)[number];
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
 
 export default function EventRegister({ onClose }: { onClose: () => void }) {
-  const [form, setForm] = useState({ name: '', designation: '', organisation: '', email: '', phone: '' });
+  const [form, setForm] = useState({ name: '', designation: '', email: '', phone: '' });
   const [role, setRole] = useState<Role | ''>('');
   const [deck, setDeck] = useState<File | null>(null);
   const [consent, setConsent] = useState(emptyConsent);
@@ -25,7 +25,6 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [mounted, setMounted] = useState(false);
-  const needsDeck = role === event.deck.requiredFor;
 
   useEffect(() => setMounted(true), []);
 
@@ -71,7 +70,7 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
     delete errs.deck;
     if (file) {
       const ext = (file.name.split('.').pop() ?? '').toLowerCase();
-      if (!(event.deck.types as readonly string[]).includes(ext)) errs.deck = 'Please choose a PDF, PPT, PPTX, DOC or DOCX file.';
+      if (!(event.deck.types as readonly string[]).includes(ext)) errs.deck = 'Please choose a PDF, PowerPoint, Keynote, Word, Excel or image file.';
       else if (file.size > event.deck.maxBytes) errs.deck = `This file is ${mb(file.size)}. Please upload a file under 4 MB (export as PDF to make it smaller).`;
     }
     setErrors(errs);
@@ -88,7 +87,7 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
     if (!/^\S+@\S+\.\S+$/.test(form.email)) errs.email = 'Please enter a valid email address.';
     const digits = form.phone.replace(/[^\d]/g, '');
     if (digits.length < 10 || digits.length > 15) errs.phone = 'Please enter a valid mobile number.';
-    if (needsDeck && !deck) errs.deck = errors.deck || 'Please attach your pitch deck.';
+    if (!deck) errs.deck = errors.deck || 'Please attach your pitch deck.';
     const cErr = consentError(consent);
     if (cErr) errs.consent = cErr;
     setErrors(errs);
@@ -101,7 +100,7 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
     body.append('hp', hp);
     body.append('_t', String(Math.round(performance.now())));
     body.append('consentRecord', JSON.stringify(makeConsentRecord(['event'], window.location.pathname)));
-    if (deck && needsDeck) body.append('deck', deck);
+    if (deck) body.append('deck', deck);
 
     let error = '';
     try {
@@ -188,7 +187,6 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
           <h2 id="event-title" className={s.title}>
             {event.name}
           </h2>
-          <p className={s.desc}>{event.description}</p>
           <p className={s.hosted}>{event.hostedBy}</p>
         </div>
 
@@ -244,21 +242,15 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
                 <input type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210" />
                 {errors.phone && <span className={f.error}>{errors.phone}</span>}
               </label>
-              <label className={`${s.fld} ${s.span2}`}>
-                <span className={s.lbl}>Startup, company or fund (optional)</span>
-                <input value={form.organisation} onChange={set('organisation')} autoComplete="organization" />
-              </label>
-              {needsDeck && (
-                <div className={`${s.fld} ${s.span2}`}>
-                  <span className={s.lbl}>Pitch deck · PDF, PPT or DOC, up to 4 MB</span>
+              <div className={`${s.fld} ${s.span2}`}>
+                  <span className={s.lbl}>Pitch deck · PDF, PPT, Word or any document, up to 4 MB</span>
                   <label className={`${s.file} ${deck ? s.fileOn : ''}`}>
                     <input ref={fileRef} type="file" accept={event.deck.accept} onChange={pickDeck} />
                     <span className={s.fileBtn}>{deck ? 'Change file' : 'Choose file'}</span>
                     <span className={s.fileName}>{deck ? `${deck.name} · ${mb(deck.size)}` : 'No file chosen'}</span>
                   </label>
                   {errors.deck && <span className={f.error}>{errors.deck}</span>}
-                </div>
-              )}
+              </div>
             </div>
 
             <div className={s.consentWrap}>
@@ -277,7 +269,7 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
               </span>
             )}
             <button type="submit" className={`btn btn-primary ${s.submit}`} disabled={status === 'sending'}>
-              {status === 'sending' ? (needsDeck ? 'Uploading…' : 'Registering…') : `Register for ${event.name}`}
+              {status === 'sending' ? 'Uploading…' : `Register for ${event.name}`}
             </button>
             {partners}
           </form>

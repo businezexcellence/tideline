@@ -20,18 +20,51 @@ const cell = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
 const MIME: Record<string, string> = {
   pdf: 'application/pdf',
   ppt: 'application/vnd.ms-powerpoint',
+  pps: 'application/vnd.ms-powerpoint',
   pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  ppsx: 'application/vnd.openxmlformats-officedocument.presentationml.slideshow',
+  key: 'application/vnd.apple.keynote',
+  odp: 'application/vnd.oasis.opendocument.presentation',
   doc: 'application/msword',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  odt: 'application/vnd.oasis.opendocument.text',
+  rtf: 'application/rtf',
+  txt: 'text/plain',
+  xls: 'application/vnd.ms-excel',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  ods: 'application/vnd.oasis.opendocument.spreadsheet',
+  csv: 'text/csv',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
 };
 
-/** Checks the file really is what its extension says, from its first bytes. */
+/** Checks the file really is what its extension says, from its first bytes, so a program cannot be renamed to .pdf. */
 function looksValid(ext: string, buf: Buffer) {
   const hex = buf.subarray(0, 8).toString('hex');
-  if (ext === 'pdf') return buf.subarray(0, 5).toString('latin1') === '%PDF-';
-  if (ext === 'pptx' || ext === 'docx') return hex.startsWith('504b0304'); // ZIP (Office Open XML)
-  if (ext === 'ppt' || ext === 'doc') return hex === 'd0cf11e0a1b11ae1'; // legacy Office (OLE)
-  return false;
+  const zip = hex.startsWith('504b0304'); // Office Open XML, OpenDocument, Keynote
+  const ole = hex === 'd0cf11e0a1b11ae1'; // legacy Office
+  switch (ext) {
+    case 'pdf':
+      return buf.subarray(0, 5).toString('latin1') === '%PDF-';
+    case 'pptx': case 'ppsx': case 'docx': case 'xlsx': case 'odp': case 'odt': case 'ods': case 'key':
+      return zip;
+    case 'ppt': case 'pps': case 'doc': case 'xls':
+      return ole;
+    case 'rtf':
+      return buf.subarray(0, 5).toString('latin1') === '{\\rtf';
+    case 'png':
+      return hex.startsWith('89504e47');
+    case 'jpg': case 'jpeg':
+      return hex.startsWith('ffd8ff');
+    case 'webp':
+      return buf.subarray(0, 4).toString('latin1') === 'RIFF' && buf.subarray(8, 12).toString('latin1') === 'WEBP';
+    case 'txt': case 'csv':
+      return !buf.subarray(0, 4096).includes(0) && !/^(MZ|\x7fELF|#!)/.test(buf.subarray(0, 4).toString('latin1'));
+    default:
+      return false;
+  }
 }
 
 type Parsed = { b: Record<string, unknown>; file: File | null } | { error: string; status: number };
@@ -47,7 +80,7 @@ async function readBody(req: Request): Promise<Parsed> {
   const fd = await req.formData().catch(() => null);
   if (!fd) return { error: 'Invalid request.', status: 400 };
   const b: Record<string, unknown> = {};
-  for (const k of ['name', 'designation', 'organisation', 'email', 'phone', 'role', 'hp']) {
+  for (const k of ['name', 'designation', 'email', 'phone', 'role', 'hp']) {
     const v = fd.get(k);
     b[k] = typeof v === 'string' ? v : '';
   }
@@ -69,15 +102,14 @@ export async function POST(req: Request) {
 
   const name = line(b.name, 80);
   const designation = line(b.designation, 80);
-  const organisation = line(b.organisation, 120);
   const email = str(b.email, 254);
   const phone = cleanPhone(b.phone);
   const role = (event.roles as readonly string[]).includes(String(b.role)) ? String(b.role) : '';
   const consent = b.consentRecord as ConsentIn | undefined;
 
   if (!isName(name)) return fail(400, 'Please enter your name using letters only.');
-  if (!designation || /https?:|www\./i.test(designation + organisation))
-    return fail(400, 'Please enter your designation, and remove any links from designation or company.');
+  if (!designation || /https?:|www\./i.test(designation))
+    return fail(400, 'Please enter your designation (no links).');
   if (!isEmail(email)) return fail(400, 'Please enter a valid email address.');
   if (!phone) return fail(400, 'Please enter a valid mobile number, for example 98765 43210.');
   if (!role) return fail(400, 'Please choose how you will attend.');
@@ -86,14 +118,14 @@ export async function POST(req: Request) {
   // Pitch deck: required for founders, checked by size, extension and file signature.
   let attachments: Attachment[] | undefined;
   let deckLabel = '';
-  if (role === event.deck.requiredFor && !file) return fail(400, 'Please attach your pitch deck (PDF, PPT or DOC).');
+  if (!file) return fail(400, 'Please attach your pitch deck.');
   if (file) {
     const ext = (file.name.split('.').pop() ?? '').toLowerCase();
-    if (!(event.deck.types as readonly string[]).includes(ext)) return fail(400, 'Pitch deck must be a PDF, PPT, PPTX, DOC or DOCX file.');
+    if (!(event.deck.types as readonly string[]).includes(ext)) return fail(400, 'Please upload the pitch deck as a PDF, PowerPoint, Keynote, Word, Excel or image file.');
     if (file.size > event.deck.maxBytes) return fail(413, 'The pitch deck is too large. Please upload a file under 4 MB.');
     const buf = Buffer.from(await file.arrayBuffer());
-    if (!looksValid(ext, buf)) return fail(400, 'This file does not look like a real PDF, PowerPoint or Word document.');
-    const safe = `${name}-${organisation || 'startup'}`.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) || 'deck';
+    if (!looksValid(ext, buf)) return fail(400, 'This file does not look like a real document. Please upload your pitch deck again.');
+    const safe = `${name}`.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) || 'deck';
     const filename = `PitchTank-${safe}.${ext}`;
     attachments = [{ filename, content: buf, contentType: MIME[ext] }];
     deckLabel = `${filename} (${(file.size / 1024 / 1024).toFixed(1)} MB, attached)`;
@@ -112,7 +144,6 @@ export async function POST(req: Request) {
       ['Attending as', role],
       ['Name', name],
       ['Designation', designation],
-      ['Organisation', organisation],
       ['Email', email],
       ['Mobile', phone],
       ['Pitch deck', deckLabel || '—'],
@@ -128,7 +159,6 @@ export async function POST(req: Request) {
       'Attending as': role,
       Name: cell(name),
       Designation: cell(designation),
-      Organisation: cell(organisation),
       Email: cell(email),
       Mobile: cell(phone),
       'Pitch deck': cell(deckLabel),
@@ -141,7 +171,7 @@ export async function POST(req: Request) {
       lines: [
         `Hi ${name.split(' ')[0]},`,
         `Thank you for registering for ${event.name} on ${event.dateLabel} in ${event.city}. We have you down as: ${role}.`,
-        ...(deckLabel ? ['We have received your pitch deck. Our team will review it before the event.'] : []),
+        'We have received your pitch deck. Our team will review it before the event.',
         'Our team will email you the venue, timing and entry details before the event. If anything changes, we will let you know at this email address or on your mobile number.',
         'Cannot attend any more? Just reply to this email and we will free up your place.',
       ],
