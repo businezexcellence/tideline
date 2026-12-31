@@ -36,41 +36,66 @@ const TOKEN = 'CHANGE_ME_LONG_RANDOM_TEXT';
 const SHEET_NAME = 'Registrations';
 const DECK_FOLDER = 'Pitch Tank decks';
 
-function deckFolder() {
-  const it = DriveApp.getFoldersByName(DECK_FOLDER);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(DECK_FOLDER);
-}
-
 function doPost(e) {
+  let data;
   try {
-    const data = JSON.parse(e.postData.contents);
-    if (!data || data.token !== TOKEN || typeof data.row !== 'object') {
-      return out({ ok: false });
-    }
+    data = JSON.parse(e.postData.contents);
+  } catch (err) {
+    return out({ ok: false, error: 'bad json' });
+  }
+  if (!data || data.token !== TOKEN || typeof data.row !== 'object') return out({ ok: false, error: 'bad token' });
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-    if (data.file && data.file.base64) {
-      const blob = Utilities.newBlob(Utilities.base64Decode(data.file.base64), data.file.type, data.file.name);
-      const saved = deckFolder().createFile(blob);
-      data.row['Pitch deck link'] = saved.getUrl();
-    }
-    const keys = Object.keys(data.row);
+    const row = data.row;
+    row['Pitch deck link'] = '';
+
+    // 1) Always save the row first, so a Drive problem never loses a registration.
+    const keys = Object.keys(row);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(keys);
       sheet.getRange(1, 1, 1, keys.length).setFontWeight('bold');
       sheet.setFrozenRows(1);
     }
     const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-    keys.forEach((k) => { if (header.indexOf(k) === -1) { header.push(k); sheet.getRange(1, header.length).setValue(k).setFontWeight('bold'); } });
-    sheet.appendRow(header.map((h) => (data.row[h] !== undefined ? String(data.row[h]) : '')));
+    keys.forEach(function (k) {
+      if (header.indexOf(k) === -1) {
+        header.push(k);
+        sheet.getRange(1, header.length).setValue(k).setFontWeight('bold');
+      }
+    });
+    sheet.appendRow(header.map(function (h) { return row[h] !== undefined ? String(row[h]) : ''; }));
+    const rowNum = sheet.getLastRow();
+
+    // 2) Then save the pitch deck to Drive and put its link in the row.
+    if (data.file && data.file.base64) {
+      const col = header.indexOf('Pitch deck link') + 1;
+      try {
+        const it = DriveApp.getFoldersByName(DECK_FOLDER);
+        const folder = it.hasNext() ? it.next() : DriveApp.createFolder(DECK_FOLDER);
+        const blob = Utilities.newBlob(Utilities.base64Decode(data.file.base64), data.file.type || 'application/octet-stream', data.file.name);
+        sheet.getRange(rowNum, col).setValue(folder.createFile(blob).getUrl());
+      } catch (err) {
+        sheet.getRange(rowNum, col).setValue('Not saved to Drive (see team email): ' + err);
+      }
+    }
     return out({ ok: true });
-  } catch (err) {
-    return out({ ok: false });
+  } finally {
+    lock.releaseLock();
   }
 }
 
 function out(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Run this once from the editor (select it, click Run) to grant Drive and Sheets permission. */
+function authorize() {
+  DriveApp.getRootFolder();
+  SpreadsheetApp.getActiveSpreadsheet();
 }
 ```
 

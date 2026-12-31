@@ -28,8 +28,18 @@ export default function EventBar() {
     if (!show) return;
     const q = new URLSearchParams(window.location.search).get('register');
     let timer: number | undefined;
-    if (q === 'pitch-tank' || window.location.hash === '#register') setOpen(true);
-    else {
+    if (q === 'pitch-tank' || window.location.hash === '#register') {
+      setOpen(true);
+      // Remove ?register=… / #register from the address bar, so a refresh does not reopen the form.
+      const url = new URL(window.location.href);
+      url.searchParams.delete('register');
+      url.searchParams.delete('utm_source');
+      if (url.hash === '#register') url.hash = '';
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+      try {
+        localStorage.setItem(SEEN_KEY, '1');
+      } catch {}
+    } else {
       let seen = false;
       try {
         seen = localStorage.getItem(SEEN_KEY) === '1';
