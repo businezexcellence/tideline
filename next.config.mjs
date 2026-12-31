@@ -41,6 +41,13 @@ const nextConfig = {
     // WebP only: avoids the AVIF/libheif code path entirely (see Next.js Aug 2026 advisory).
     formats: ['image/webp'],
   },
+  // Short links for the Pitch Tank event (easy to type from a poster or WhatsApp status).
+  async redirects() {
+    return [
+      { source: '/pitch-tank', destination: '/?register=pitch-tank&utm_source=link', permanent: false },
+      { source: '/register', destination: '/?register=pitch-tank&utm_source=link', permanent: false },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
