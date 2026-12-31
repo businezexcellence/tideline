@@ -136,9 +136,17 @@ export default function EventRegister({ onClose }: { onClose: () => void }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.logo} alt={p.name} className={s.partnerLogo} width={120} height={33} />
           ) : (
-            <span className={s.partnerName}>
-              {p.name}
-              {'detail' in p && p.detail && <small>{p.detail}</small>}
+            <span className={s.partnerFirm}>
+              {'mark' in p && p.mark && (
+                <span className={s.partnerMark}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.mark} alt="CA India" width={40} height={30} />
+                </span>
+              )}
+              <span className={s.partnerName}>
+                {p.name}
+                {'detail' in p && p.detail && <small>{p.detail}</small>}
+              </span>
             </span>
           )}
         </div>

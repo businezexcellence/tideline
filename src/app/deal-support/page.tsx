@@ -49,7 +49,7 @@ const services = [
     id: 'sha-review',
     icon: 'doc',
     title: 'Term sheet & shareholders’ agreement review',
-    lead: 'Understand every clause before you sign, in plain language, with clear suggestions on what to push back on.',
+    lead: 'Understand every clause before you sign, in plain language, with clear suggestions on what to push back on. Where a formal legal opinion is needed, an independent advocate provides it.',
     includes: [
       'Clause-by-clause review of the term sheet, SHA and SSA',
       'Valuation, option pool and how they affect your real ownership',
@@ -87,8 +87,8 @@ const faqs = [
   { q: 'Do I need to use Raisedesk matching to get deal support?', a: 'No. Founders who found their investors elsewhere can engage us for deal support only.' },
   { q: 'How are fees decided?', a: 'Every engagement is quoted in writing before work starts, based on the scope: for example a single SHA review, or full support from term sheet to closing.' },
   { q: 'Can you negotiate valuation for me?', a: 'We explain what each term means for you, model the effect on ownership, suggest positions and can join the discussions. The final decision on every term, including valuation, is always yours.' },
-  { q: 'Do you give investment advice?', a: 'No. Deal support is legal and company secretarial support for your transaction. We are not an investment adviser and do not advise investors on whether to invest.' },
-  { q: 'Who will work on my round?', a: 'The corporate law and company secretarial team at Businezexcellence StartX LLP, led by Shilpi Kulshrestha (Company Secretary, LLB).' },
+  { q: 'Do you give investment advice?', a: 'No. Deal support is transaction and company secretarial support. Where legal advice is needed, an independent advocate will provide it. We are not an investment adviser and do not advise investors on whether to invest.' },
+  { q: 'Who will work on my round?', a: 'The company secretarial and transaction team at Businezexcellence StartX LLP, led by Shilpi Kulshrestha (Company Secretary, LLB). Where a legal opinion or drafting is needed, we bring in an independent advocate.' },
 ];
 
 export default function DealSupportPage() {
@@ -98,7 +98,7 @@ export default function DealSupportPage() {
         crumb="Deal support"
         eyebrow="Businezexcellence makes founders’ life easy"
         title="We handle the *deal work.*"
-        text="Transaction support, investor discussions, term sheet and SHA review, and investor calls on your behalf — from the corporate law and company secretarial team behind Raisedesk."
+        text="Transaction support, investor discussions, term sheet and SHA review, and investor calls on your behalf — from the company secretarial and transaction team behind Raisedesk."
         primary={{ label: 'Book a free first call', href: '/contact?topic=Deal%20support' }}
         secondary={{ label: 'Meet the team', href: '/about' }}
       />
@@ -126,8 +126,8 @@ export default function DealSupportPage() {
             </article>
           ))}
           <p className={s.note}>
-            Deal support is provided by Businezexcellence StartX LLP under a separate written engagement that sets out the scope and fees. It is legal and
-            company secretarial support, not investment advice. See our <Link href="/terms">Terms of use</Link>.
+            Deal support is provided by Businezexcellence StartX LLP under a separate written engagement that sets out the scope and fees. It is transaction and
+            company secretarial support, not investment advice. Where legal advice is needed, an independent advocate will provide it. See our <Link href="/terms">Terms of use</Link>.
           </p>
         </div>
       </section>

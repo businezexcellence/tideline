@@ -15,7 +15,7 @@ export const navGroups: NavGroup[] = [
     label: 'The Platform',
     items: [
       { label: 'How it works', href: '/platform#how-it-works' },
-      { label: 'AI matching', href: '/platform#ai-matching' },
+      { label: 'Fit score matching', href: '/platform#ai-matching' },
       { label: 'Security', href: '/platform#security' },
     ],
   },
@@ -56,7 +56,7 @@ export const footerGroups: NavGroup[] = [
     label: 'Platform',
     items: [
       { label: 'How it works', href: '/platform' },
-      { label: 'AI matching', href: '/platform#ai-matching' },
+      { label: 'Fit score matching', href: '/platform#ai-matching' },
       { label: 'Security', href: '/platform#security' },
     ],
   },
@@ -109,7 +109,7 @@ export const hero = {
   titleLine1: 'Capital finds',
   titleLine2Plain: 'its',
   titleLine2Italic: 'direction',
-  subtitle: 'Connect ambitious founders with aligned investors through the power of AI.',
+  subtitle: 'We connect founders with investors who fit their stage, sector and round. Every match is scored on five factors and reviewed by our team.',
   primaryCta: { label: 'Find your match', href: '/get-matched' },
   secondaryCta: { label: 'Explore the process', href: '#journey' },
   investorFit: 94,
@@ -127,7 +127,7 @@ export const journey = {
   titleParts: ['A clearer path from ', 'idea', ' to ', 'investment'],
   steps: [
     { icon: 'bulb', href: '/get-matched', title: 'Define', text: ['Share your vision and', 'build your founder profile.'] },
-    { icon: 'search', href: '/tools/investor-fit', title: 'Discover', text: ['Let our AI find the most', 'relevant investors for you.'] },
+    { icon: 'search', href: '/tools/investor-fit', title: 'Discover', text: ['We score and shortlist the investors', 'most relevant to you.'] },
     { icon: 'people', href: '/platform#how-it-works', title: 'Connect', text: ['Engage with aligned', 'investors securely.'] },
     { icon: 'growth', href: '/tools', title: 'Grow', text: ['Track progress and', 'unlock new opportunities.'] },
   ],
@@ -139,7 +139,7 @@ export const marqueeRows = [
   {
     direction: 'left',
     variant: 'solid',
-    items: ['AI matching', 'Warm introductions', 'Pitch rooms (soon)', 'Data rooms (soon)', 'Due diligence'],
+    items: ['Fit score matching', 'Warm introductions', 'Pitch rooms (soon)', 'Data rooms (soon)', 'Due diligence'],
   },
   {
     direction: 'right',
@@ -155,7 +155,7 @@ export const statement = {
 };
 
 export const aiMatching = {
-  eyebrow: 'AI Matching',
+  eyebrow: 'Fit score matching',
   // *word* = italic sea-green
   title: 'A match score you can *actually* *read.*',
   text: 'No black box. Every recommendation breaks down into the factors investors care about, so you know exactly why a fund fits — and what to sharpen before you pitch.',
@@ -208,7 +208,7 @@ export const audience = {
 export const dealSupport = {
   eyebrow: 'Businezexcellence makes founders’ life easy',
   title: 'We handle the *deal* *work.* You keep *building.*',
-  text: 'Raisedesk is backed by the corporate law and company secretarial team at Businezexcellence StartX LLP. When an investor says yes, we stay with you through the conversations, the paperwork and the closing.',
+  text: 'Raisedesk is backed by the company secretarial and transaction team at Businezexcellence StartX LLP. When an investor says yes, we stay with you through the conversations, the paperwork and the closing.',
   items: [
     {
       icon: 'handshake',
@@ -235,7 +235,7 @@ export const dealSupport = {
       text: 'With your written authority, we take diligence and coordination calls with investors, their lawyers and auditors, and report back to you after each one.',
     },
   ],
-  note: 'Deal support is provided by Businezexcellence StartX LLP under a separate written engagement that sets out the scope and fees. It is legal and company secretarial support, not investment advice.',
+  note: 'Deal support is provided by Businezexcellence StartX LLP under a separate written engagement that sets out the scope and fees. It is transaction and company secretarial support, not investment advice. Where legal advice is needed, an independent advocate will provide it.',
   primary: { label: 'Talk to us about your round', href: '/contact?topic=Deal%20support' },
   secondary: { label: 'How deal support works', href: '/deal-support' },
 } as const;
@@ -264,11 +264,11 @@ export const faq = {
   eyebrow: 'Questions',
   title: 'Before you *dive* *in.*',
   items: [
-    { q: 'How does the AI decide which investors fit me?', a: 'Each investor is scored on five factors with fixed weights: stage (30%), sector (25%), cheque size (20%), geography (15%) and ESG or impact fit (10%), based on the investor’s stated thesis. You see the score and the reasons behind it, and you can try the same scoring in our free Investor fit score tool.' },
+    { q: 'How do you decide which investors fit me?', a: 'Each investor is scored on five factors with fixed weights: stage (30%), sector (25%), cheque size (20%), geography (15%) and ESG or impact fit (10%), based on the investor’s stated thesis. You see the score and the reasons behind it, and you can try the same scoring in our free Investor fit score tool.' },
     { q: 'How quickly will I see my first matches?', a: 'Raisedesk is in early access. Our team reviews every profile personally and emails you a ranked shortlist with the reasons behind each match. We will tell you when to expect it after you apply.' },
     { q: 'Can you help after an investor says yes?', a: 'Yes. The Businezexcellence StartX LLP team can support the whole transaction: investor discussions, reviewing the term sheet and shareholders’ agreement, taking coordination calls on your behalf, and the filings needed to close. This is a separate engagement with its own scope and fees.' },
     { q: 'What does it cost?', a: 'Matching and introductions are free during early access. Deal support (transaction work, SHA review, investor calls) is quoted separately before you engage us, and nobody is charged without agreeing to it first.' },
-    { q: 'Are introductions really warm?', a: 'Yes. Investors opt in after seeing your summary, so every introduction starts with mutual interest rather than a cold email.' },
+    { q: 'Are introductions really warm?', a: 'Yes. You approve your summary before any investor sees it, and the investor opts in before we introduce you, so every introduction starts with mutual interest rather than a cold email.' },
     { q: 'Who sees my information?', a: 'Only the Raisedesk team, to prepare your matches. Investors see your details only after you approve an introduction. You can ask us to correct or delete your data, or withdraw consent, at any time on the Your data rights page.' },
   ],
 };

@@ -411,7 +411,7 @@
 /* Partners: below the Register button */
 .partners {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px 32px;
@@ -433,10 +433,33 @@
   color: var(--subtle);
 }
 .partnerLogo {
-  height: 30px;
+  height: 34px;
+  margin: 3px 0;
   width: auto;
   object-fit: contain;
   object-position: left center;
+}
+.partnerFirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.partnerMark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 40px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+}
+.partnerMark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 .partnerName {
   font-size: 14.5px;

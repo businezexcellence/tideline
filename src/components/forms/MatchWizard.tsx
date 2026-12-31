@@ -190,6 +190,11 @@ export default function MatchWizard() {
                     {step === 3 && (
                       <>
                         <h2 className={styles.q}>Where should we send your matches?</h2>
+                        <p className={styles.shareNote}>
+                          {isFounder
+                            ? 'Nothing you enter here goes to any investor. We will show an investor your summary only after you approve it, and share full details only after you accept the introduction.'
+                            : 'Your details stay with our team. We share them with a founder only after you choose to take an introduction.'}
+                        </p>
                         <div className={f.row2}>
                           <label className={f.field}>
                             <span className={f.label}>Full name</span>

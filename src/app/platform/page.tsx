@@ -9,7 +9,7 @@ import { platformPage as p } from '@/lib/pages';
 export const metadata: Metadata = {
   title: 'The Platform',
   description:
-    'How Raisedesk works: AI-assisted founder–investor matching with transparent fit scores and double opt-in introductions. Now in early access.',
+    'How Raisedesk works: founder–investor matching with a five-factor fit score reviewed by our team, and double opt-in introductions. Now in early access.',
   alternates: { canonical: '/platform' },
 };
 

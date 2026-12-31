@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Raisedesk',
     short_name: 'Raisedesk',
     description:
-      'AI-powered matching that connects ambitious founders with aligned investors. A product of Businezexcellence StartX LLP.',
+      'Fundraising support and investor introductions for Indian startups. A product of Businezexcellence StartX LLP.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0B0F0E',

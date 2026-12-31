@@ -76,7 +76,7 @@ export const shaClauses: Article = {
       'Confirm you can meet every reporting deadline in the information rights clause.',
       'Make sure existing investors’ rights from earlier rounds are dealt with consistently.',
     ] },
-    { type: 'tip', title: 'Get a clause-by-clause review', text: 'Raisedesk deal support reviews your SHA and SSA, marks up the draft and explains every risk in plain language before you sign.' },
+    { type: 'tip', title: 'Get a clause-by-clause review', text: 'Raisedesk deal support reviews your SHA and SSA and explains every risk in plain language before you sign. Where a formal legal opinion is needed, an independent advocate provides it.' },
     { type: 'links', title: 'Data protection clauses in the SHA', items: [
       { label: 'Director liability under the DPDP Act', href: `${D}/insight/dpdp-act-director-liability`, note: 'Relevant to investor nominee directors' },
       { label: 'Data processing agreements under the DPDP Act', href: `${D}/insight/data-processing-agreement-dpdp`, note: 'Often listed as a condition precedent' },

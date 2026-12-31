@@ -115,7 +115,7 @@ export const dpdpSets: Record<'founders' | 'investors' | 'deals' | 'tools' | 'in
   },
   insights: {
     title: 'More guides on India’s data protection law',
-    text: 'Our sister site, the Legal Galaxy DPDPA compliance hub, publishes in-depth guides on the DPDP Act and Rules, written by the same corporate law team.',
+    text: 'Our sister site, the Legal Galaxy DPDPA compliance hub, publishes in-depth guides on the DPDP Act and Rules, written by the same team.',
     links: [
       { label: 'The complete DPDP Act, 2023 guide', href: dpdp.completeGuide, note: 'Every chapter explained' },
       { label: 'Cookie consent under the DPDP Act', href: dpdp.cookieConsent, note: 'What your website banner needs' },

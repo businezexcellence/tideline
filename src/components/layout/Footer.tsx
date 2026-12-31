@@ -34,7 +34,7 @@ export default function Footer() {
               <Logo light id="rd-foot" />
             </Link>
             <p className={styles.tagline}>
-              AI-guided fundraising for founders and investors who would rather build than chase. A product of {brand.company}.
+              Fundraising support and investor introductions for Indian startups. A product of {brand.company}.
             </p>
 
             <form

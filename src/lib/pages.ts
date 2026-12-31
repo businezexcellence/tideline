@@ -23,8 +23,8 @@ export const platformPage = {
     text: 'How a round moves through Raisedesk. During early access our team runs matching and introductions with you, step by step.',
     steps: [
       { icon: 'bulb', href: '/get-matched', tag: 'Step 1', title: 'Build your profile', text: 'A short guided form captures your company, stage, sectors and round — no deck needed to start.' },
-      { icon: 'search', href: '/tools/investor-fit', tag: 'Step 2', title: 'Get your shortlist', text: 'Our AI scores every investor on stage, sector, ticket size, geography and ESG fit.' },
-      { icon: 'handshake', href: '/insights/warm-intros-vs-cold-outreach', tag: 'Step 3', title: 'Warm introductions', text: 'Investors opt in after reading your summary, so every intro starts with mutual interest.' },
+      { icon: 'search', href: '/tools/investor-fit', tag: 'Step 2', title: 'Get your shortlist', text: 'We score every investor on stage, sector, cheque size, geography and ESG fit, and our team reviews each match.' },
+      { icon: 'handshake', href: '/insights/warm-intros-vs-cold-outreach', tag: 'Step 3', title: 'Warm introductions', text: 'You approve your summary first. Only then do we show it to an investor, and we introduce you only if they opt in.' },
       { icon: 'video', href: '/tools/pitch-deck-checklist', tag: 'Step 4', title: 'Pitch with insight', text: 'Prepare your deck with our checklist. Live pitch sessions with slide analytics are coming soon.' },
       { icon: 'lock', href: '/tools/data-room-checklist', tag: 'Step 5', title: 'Diligence, organised', text: 'Get every document ready with our data room checklist. A permissioned data room is coming soon.' },
       { icon: 'rocket', href: '/deal-support', tag: 'Step 6', title: 'Close & grow', text: 'Sign, close and keep investors updated with built-in reporting.' },
@@ -34,7 +34,7 @@ export const platformPage = {
     {
       id: 'ai-matching',
       link: { label: 'Try the investor fit score', href: '/tools/investor-fit' },
-      eyebrow: 'AI matching',
+      eyebrow: 'Fit score matching',
       title: 'Scores you can *read*, not just trust.',
       text: 'Every match comes with a transparent breakdown, so you know why an investor fits and what to sharpen before you pitch.',
       bullets: ['Thesis-level matching, not keyword filters', 'Five weighted fit factors', 'Score any investor yourself in the free fit score tool'],
@@ -116,7 +116,7 @@ export const foundersPage = {
     { q: 'Can someone handle investor calls and the SHA for me?', a: 'Yes. Our deal support team at Businezexcellence StartX LLP can join or take investor calls on your behalf, review the term sheet and shareholders’ agreement clause by clause, and run the transaction through to closing and filings. It is a separate engagement, quoted before you start.' },
     { q: 'Do I need a pitch deck to start?', a: 'No. The guided profile is enough to generate your first matches. You can add a deck any time.' },
     { q: 'Which stages do you support?', a: 'Pre-seed, seed and Series A rounds across most sectors.' },
-    { q: 'Can investors see my profile without permission?', a: 'Investors see a short summary only. Full details and documents are shared after you accept an introduction.' },
+    { q: 'Can investors see my profile without permission?', a: 'No. We show an investor your summary only after you approve it. Full details and documents are shared only after you accept the introduction.' },
   ],
 };
 
@@ -144,7 +144,7 @@ export const investorsPage = {
       id: 'thesis',
       link: { label: 'Try the fit score', href: '/tools/investor-fit' },
       eyebrow: 'Thesis matching',
-      title: 'Teach the AI how *you* invest.',
+      title: 'Tell us how *you* invest.',
       text: 'Set stage, sectors, ticket size and geography once. Tell us which companies you pass on and why, and our team refines your next shortlist.',
       bullets: ['Multi-fund and multi-partner theses', 'Impact and ESG preferences', 'Improves with your feedback'],
       visual: 'thesis',
@@ -193,7 +193,7 @@ export const aboutPage = {
     text: 'Raisedesk is built by Businezexcellence StartX LLP so great companies don’t stall for want of the right investor — and great investors don’t miss them.',
   },
   mission:
-    'Fundraising is still built on who you know. We think it should be built on *fit* — on whether a founder and an investor truly belong in the same round. Raisedesk uses AI to make that fit *visible*, *explainable* and *fast.*',
+    'Fundraising is still built on who you know. We think it should be built on *fit* — on whether a founder and an investor truly belong in the same round. Raisedesk makes that fit *visible*, *explainable* and *fast.*',
   values: {
     eyebrow: 'What we believe',
     title: 'Principles that *guide* us.',

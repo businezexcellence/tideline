@@ -263,3 +263,14 @@
 .pane {
   width: 100%;
 }
+
+.shareNote {
+  margin: -4px 0 16px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--mint);
+  border-radius: 6px;
+  background: var(--tint);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}

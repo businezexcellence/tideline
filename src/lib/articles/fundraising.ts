@@ -70,6 +70,6 @@ export const warmIntros: Article = {
     { type: 'tip', title: 'A simple structure for a cold email', text: 'One line on why them. One line on what you do. One line of traction. One line on the round. One clear ask. Your name and a link.' },
     { type: 'h2', text: 'Follow up, once' },
     { type: 'p', text: 'Investors are busy, and a single polite follow-up after a week is normal. Use it to add something new, such as a customer win or a metric update, rather than just asking again. If there is still no reply, move on and keep them on your list for your next update.' },
-    { type: 'tip', title: 'How Raisedesk helps', text: 'Every Raisedesk introduction is double opt-in: an investor sees your summary first and agrees before we connect you, so each conversation starts with mutual interest.' },
+    { type: 'tip', title: 'How Raisedesk helps', text: 'Every Raisedesk introduction is double opt-in. You approve your summary first; only then does an investor see it, and we connect you only if they agree. Each conversation starts with mutual interest.' },
   ],
 };

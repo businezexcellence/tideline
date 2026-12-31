@@ -15,7 +15,7 @@ import './globals.css';
 
 const shareTitle = 'Raisedesk — Capital finds its direction';
 const shareText =
-  'AI-powered matching that connects ambitious founders with aligned investors. A product of Businezexcellence StartX LLP.';
+  'We connect founders with investors who fit their stage, sector and round. Every match is scored on five factors and reviewed by our team. A product of Businezexcellence StartX LLP.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
